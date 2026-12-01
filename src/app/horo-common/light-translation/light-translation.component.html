@@ -1,0 +1,40 @@
+<ion-row>
+  <ion-col>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>光线传递</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (translations.length > 0) {
+        <ion-list>
+          @for (t of translations; track $index) {
+          <ion-item>
+            <ion-label>
+              <span [style.font-family]="config.planetFontFamily(t.source)">{{ config.planetFontString(t.source) }}</span>
+              @if (isAspectKind(t.sepKind)) {
+              <span [style.font-family]="config.aspectFontFamily()" class="aspect-glyph">{{ config.aspectFontString(t.sepAspect.aspect_value) }}</span>
+              } @else {
+              <span class="kind-tag">{{ kindLabel(t.sepKind) }}</span>
+              }
+              <span class="orb">{{ formatOrb(t.sepAspect.d) }} 出相</span>
+              <span class="translate-arrow">→</span>
+              <span [style.font-family]="config.planetFontFamily(t.transmitter)">{{ config.planetFontString(t.transmitter) }}</span>
+              <span class="translate-arrow">→</span>
+              <span [style.font-family]="config.planetFontFamily(t.target)">{{ config.planetFontString(t.target) }}</span>
+              @if (isAspectKind(t.appKind)) {
+              <span [style.font-family]="config.aspectFontFamily()" class="aspect-glyph">{{ config.aspectFontString(t.appAspect.aspect_value) }}</span>
+              } @else {
+              <span class="kind-tag">{{ kindLabel(t.appKind) }}</span>
+              }
+              <span class="orb">{{ formatOrb(t.appAspect.d) }} 入相</span>
+            </ion-label>
+          </ion-item>
+          }
+        </ion-list>
+        } @else {
+        <ion-note color="medium">无光线传递</ion-note>
+        }
+      </ion-card-content>
+    </ion-card>
+  </ion-col>
+</ion-row>
