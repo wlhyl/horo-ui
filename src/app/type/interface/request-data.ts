@@ -202,6 +202,9 @@ export interface QiZhengRequst {
 
   // 推运时间
   process_date: DateRequest;
+
+  // 性别，男为true，女为false，用于八字大运排运方向（阳男阴女顺排，阴男阳女逆排）
+  gender: boolean;
 }
 
 /**

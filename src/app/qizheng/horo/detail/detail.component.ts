@@ -80,10 +80,14 @@ export class QizhengHoroDetailComponent implements OnInit {
     [],
   ];
 
-  // 控制三个表格的展开/折叠状态，默认都为折叠状态
+  // 控制四个卡片区域的展开/折叠状态，默认都为折叠状态
   isNativeTransformedStarsCollapsed = true;
   isProcessTransformedStarsCollapsed = true;
   isLunarMansionsCollapsed = true;
+  isBaZiDaYunCollapsed = true;
+
+  // 当前展开流年的大运索引，null 表示全部收起
+  expandedDaYunIndex: number | null = null;
 
   constructor(
     private titleService: Title,
@@ -118,6 +122,16 @@ export class QizhengHoroDetailComponent implements OnInit {
 
   ngOnInit() {
     this.titleService.setTitle(this.title);
+  }
+
+  // 切换某个大运的流年展开/收起，再次点击同一行收起
+  toggleDaYun(index: number) {
+    this.expandedDaYunIndex = this.expandedDaYunIndex === index ? null : index;
+  }
+
+  // 起运岁数保留两位小数
+  formatAge(age: number): string {
+    return age.toFixed(2);
   }
 
   天厨(gan: string) {

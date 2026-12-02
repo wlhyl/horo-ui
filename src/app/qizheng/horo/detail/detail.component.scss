@@ -59,6 +59,29 @@ ion-col:last-child {
   border-bottom: none;
 }
 
+// 八字流年大运表格，紧凑布局，不占满卡片宽度，靠左显示
+.bazi-grid {
+  max-width: 46rem;
+  margin: 0;
+
+  ion-col {
+    padding: 4px 2px;
+    font-size: 0.9rem;
+  }
+}
+
+// 八字大运行，可点击展开流年
+.dayun-row {
+  cursor: pointer;
+  user-select: none;
+}
+
+// 展开的流年行，浅色背景区分，干支与大运列、年份与岁数列对齐
+.liunian-row {
+  background-color: var(--ion-color-light-tint);
+  color: var(--ion-color-medium);
+}
+
 // 为深色模式设置字体颜色
 @media (prefers-color-scheme: dark) {
   .table-data-row {

@@ -110,6 +110,69 @@
       </ion-col>
     </ion-row>
     
+    <!-- 八字流年大运 -->
+    @if (horoscopeData.bazi_da_yun) {
+    <ion-row>
+      <ion-col>
+        <ion-card>
+          <ion-card-header (click)="isBaZiDaYunCollapsed = !isBaZiDaYunCollapsed" class="clickable-header">
+            <ion-card-title>
+              八字流年大运
+              <ion-icon [name]="isBaZiDaYunCollapsed ? 'chevron-down' : 'chevron-up'"></ion-icon>
+            </ion-card-title>
+          </ion-card-header>
+          @if (!isBaZiDaYunCollapsed) {
+            <ion-card-content>
+              <ion-grid class="bazi-grid">
+                <!-- 四柱 -->
+                <ion-row class="table-header-row">
+                  <ion-col size="3"><b>年柱</b></ion-col>
+                  <ion-col size="3"><b>月柱</b></ion-col>
+                  <ion-col size="3"><b>日柱</b></ion-col>
+                  <ion-col size="3"><b>时柱</b></ion-col>
+                </ion-row>
+                <ion-row class="table-data-row" data-testid="bazi-pillars-row">
+                  @for (pillar of horoscopeData.bazi; track pillar; let i = $index) {
+                    <ion-col size="3">{{ pillar }}</ion-col>
+                  }
+                </ion-row>
+                <!-- 起运信息 -->
+                <ion-row class="table-data-row" data-testid="bazi-qiyun-row">
+                  <ion-col size="4">排运方向：{{ horoscopeData.bazi_da_yun.forward ? '顺排' : '逆排' }}</ion-col>
+                  <ion-col size="4">起运岁数：{{ formatAge(horoscopeData.bazi_da_yun.qi_yun_age) }}岁</ion-col>
+                  <ion-col size="4">起运时间：{{ horoscopeData.bazi_da_yun.qi_yun_time.year }}年{{ horoscopeData.bazi_da_yun.qi_yun_time.month }}月{{ horoscopeData.bazi_da_yun.qi_yun_time.day }}日 {{ horoscopeData.bazi_da_yun.qi_yun_time.hour }}:{{ horoscopeData.bazi_da_yun.qi_yun_time.minute }}</ion-col>
+                </ion-row>
+                <!-- 大运表格 -->
+                <ion-row class="table-header-row">
+                  <ion-col size="1"><b>大运</b></ion-col>
+                  <ion-col size="2"><b>起始岁数</b></ion-col>
+                  <ion-col size="4.5"><b>起始时间</b></ion-col>
+                  <ion-col size="4.5"><b>结束时间</b></ion-col>
+                </ion-row>
+                @for (dayun of horoscopeData.bazi_da_yun.da_yuns; track dayun.gan_zhi; let i = $index) {
+                  <ion-row class="table-data-row dayun-row" (click)="toggleDaYun(i)" [attr.data-testid]="'bazi-dayun-row-' + i">
+                    <ion-col size="1">{{ dayun.gan_zhi }}</ion-col>
+                    <ion-col size="2">{{ formatAge(dayun.start_age) }}岁</ion-col>
+                    <ion-col size="4.5">{{ dayun.start_time.year }}年{{ dayun.start_time.month }}月{{ dayun.start_time.day }}日 {{ dayun.start_time.hour }}:{{ dayun.start_time.minute }}</ion-col>
+                    <ion-col size="4.5">{{ dayun.end_time.year }}年{{ dayun.end_time.month }}月{{ dayun.end_time.day }}日 {{ dayun.end_time.hour }}:{{ dayun.end_time.minute }}</ion-col>
+                  </ion-row>
+                  @if (expandedDaYunIndex === i) {
+                    @for (liunian of dayun.liu_nians; track liunian.year; let j = $index) {
+                      <ion-row class="table-data-row liunian-row" [attr.data-testid]="'bazi-liunian-row-' + i + '-' + j">
+                        <ion-col size="1">{{ liunian.gan_zhi }}</ion-col>
+                        <ion-col size="2">{{ liunian.year }}年</ion-col>
+                      </ion-row>
+                    }
+                  }
+                }
+              </ion-grid>
+            </ion-card-content>
+          }
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    }
+
     <!-- 添加星辰贵格信息 -->
     <ion-row>
       <ion-col>

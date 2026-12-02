@@ -105,6 +105,9 @@ export interface Horoscope {
   // 八字
   bazi: Array<string>;
 
+  // 八字大运，包含起运时间、起运岁数、10个大运及各流年
+  bazi_da_yun: BaZiDaYun;
+
   // 洞微大限
   dong_wei: DongWei;
 
@@ -169,6 +172,40 @@ export interface SolarTerm {
   hour: number;
   minute: number;
   second: number;
+}
+
+// 流年
+export interface LiuNian {
+  // 公历年
+  year: number;
+  // 流年干支，按立春换年
+  gan_zhi: string;
+}
+
+// 大运
+export interface DaYun {
+  // 大运干支
+  gan_zhi: string;
+  // 该大运起始岁数
+  start_age: number;
+  // 起始时间
+  start_time: HoroDateTime;
+  // 结束时间，即下一个大运的起始时间，最后一个大运为起始时间加10年
+  end_time: HoroDateTime;
+  // 该大运所含流年
+  liu_nians: Array<LiuNian>;
+}
+
+// 八字大运
+export interface BaZiDaYun {
+  // 排运方向，true: 顺排，false: 逆排（阳男阴女顺排，阴男阳女逆排）
+  forward: boolean;
+  // 起运岁数，3天折1年
+  qi_yun_age: number;
+  // 起运时间
+  qi_yun_time: HoroDateTime;
+  // 大运，每个大运10年
+  da_yuns: Array<DaYun>;
 }
 
 // 十干变曜

@@ -149,6 +149,7 @@ export class HoroComponent implements OnInit, AfterViewInit, OnDestroy {
       native_date: this.horoData.date,
       geo: this.horoData.geo,
       process_date: this.currentProcessData.date, // 使用当前的推运日期
+      gender: this.horoData.sex, // 性别，用于八字大运排运方向
     };
 
     this.api

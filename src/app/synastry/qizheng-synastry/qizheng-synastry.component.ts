@@ -89,6 +89,7 @@ export class QizhengSynastryComponent
         ...this.storage.horoData.date,
         year: this.storage.horoData.date.year + 1,
       },
+      gender: this.storage.horoData.sex,
     };
 
     const comparisonReq: QiZhengRequst = {
@@ -99,6 +100,7 @@ export class QizhengSynastryComponent
         ...this.storage.synastryData.date,
         year: this.storage.synastryData.date.year + 1,
       },
+      gender: this.storage.synastryData.sex,
     };
 
     forkJoin([this.api.qizheng(nativeReq), this.api.qizheng(comparisonReq)])

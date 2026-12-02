@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-02
+
+### Added
+
+- 七政详情页新增「八字流年大运」卡片：展示四柱、排运方向（顺排/逆排）、起运岁数与起运时间、10 个大运表格；点击大运行展开其 10 个流年（流年干支 + 公历年份），再次点击收起，默认折叠
+- 适配 horo-api 新增的 `bazi_da_yun` 字段：`response-qizheng.ts` 新增 `LiuNian`、`DaYun`、`BaZiDaYun` 接口，`Horoscope` 补充 `bazi_da_yun` 字段
+
+### Changed
+
+- 七政及七政比较盘请求新增 `gender` 性别字段（取自档案性别），用于八字大运排运方向（阳男阴女顺排，阴男阳女逆排）
+
 ## [0.53.0] - 2026-12-02
 
 ### Added
