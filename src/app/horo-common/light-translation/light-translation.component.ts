@@ -20,7 +20,7 @@ import {
 } from '@ionic/angular';
 import { Horoscope, ReturnHoroscope } from 'src/app/type/interface/response-data';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
-import { degreeToDMS } from 'src/app/utils/horo-math/horo-math';
+import { formatOrb as formatOrbFn } from 'src/app/utils/horo-math/horo-math';
 import {
   calculateLightTranslations,
   LightRelationKind,
@@ -55,10 +55,7 @@ export class LightTranslationComponent implements OnInit, OnChanges {
     }
   }
 
-  formatOrb(degree: number): string {
-    const { d, m, s } = degreeToDMS(degree);
-    return `${d}°${m.toString().padStart(2, '0')}'${s.toString().padStart(2, '0')}"`;
-  }
+  formatOrb = formatOrbFn;
 
   // 相位显示符号，映点/反映点显示文字标签（其 aspect_value 恒为 0，符号无意义）
   isAspectKind(kind: LightRelationKind): boolean {

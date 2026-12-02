@@ -20,7 +20,7 @@ import {
 } from '@ionic/angular';
 import { Horoscope, ReturnHoroscope } from 'src/app/type/interface/response-data';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
-import { degreeToDMS } from 'src/app/utils/horo-math/horo-math';
+import { formatOrb as formatOrbFn } from 'src/app/utils/horo-math/horo-math';
 import {
   calculateMutualReceptions,
   calculateReceptions,
@@ -60,10 +60,7 @@ export class ReceptionComponent implements OnInit, OnChanges {
     return DignityKind.label(k);
   }
 
-  formatOrb(degree: number): string {
-    const { d, m, s } = degreeToDMS(degree);
-    return `${d}°${m.toString().padStart(2, '0')}'${s.toString().padStart(2, '0')}"`;
-  }
+  formatOrb = formatOrbFn;
 
   private refresh(): void {
     if (!this.horoscopeData) {

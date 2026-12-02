@@ -69,6 +69,16 @@ export function degreeToDMS(degree: number): {
 }
 
 /**
+ * 格式化容许度（偏移度数）为 X°YY'ZZ"（分、秒两位补零）
+ * @param degree 度数
+ * @returns 形如 "5°02'01"" 的字符串
+ */
+export function formatOrb(degree: number): string {
+  const { d, m, s } = degreeToDMS(degree);
+  return `${d}°${m.toString().padStart(2, '0')}'${s.toString().padStart(2, '0')}"`;
+}
+
+/**
  * 得到给定黄道经度的星座度数
  * @param long 黄道经度
  * @returns 星座id和星座上的度数
