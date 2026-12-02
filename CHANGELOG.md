@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 - 详情页新增「光线传递」（Translation of Light）：行星 A 离相位行星 B、同时入相位行星 C 时，判定 A 将 B 的光线传递给 C；离相/入相关系可为相位、映点或反映点（映点/反映点显示文字标签，相位显示符号），参与星体为七传统行星，A 须为相位中的移动方（|speed| 较大一方）；比较盘详情页不展示
 - 新建 `utils/light-translation/light-translation.ts` 计算工具：本命/返照/次限盘复用盘面相位的入相/出相标志并按速度推导移动方
 - 新建共享组件 `horo-common/light-translation`（standalone）：卡片展示「B 出相 → A → C 入相」流向，含相位符号与容许度；共用 `app-native-detail` 详情组件的本命盘、返照盘、次限盘页面接入（位于反映点卡片之后）
+- 详情页新增「光线集中」（Collection of Light）：行星 A、B 同时入相位行星 C 时，判定 C 集中了 A、B 的光线；参与关系与光线传递一致（相位、映点、反映点，仅七传统行星），且 C 的移动速度须严格慢于每个来源星；新建 `utils/light-collection/light-collection.ts` 计算工具（关系种类 `LightRelationKind` 复用光线传递模块）；新建共享组件 `horo-common/light-collection`（standalone）：卡片展示集中星居中、来源星分列左右以箭头指向中间，共用 `app-native-detail` 详情组件的本命盘、返照盘、次限盘页面接入（位于光线传递卡片之后）
 
 ## [0.52.0] - 2026-11-13
 

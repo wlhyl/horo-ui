@@ -32,6 +32,7 @@ import {
   calcLots,
 } from 'src/app/utils/lots/lots';
 import { LightTranslationComponent } from 'src/app/horo-common/light-translation/light-translation.component';
+import { LightCollectionComponent } from 'src/app/horo-common/light-collection/light-collection.component';
 
 @Component({
   selector: 'app-native-detail',
@@ -55,6 +56,7 @@ import { LightTranslationComponent } from 'src/app/horo-common/light-translation
     TemperamentComponent,
     PlanetPowerComponent,
     LightTranslationComponent,
+    LightCollectionComponent,
   ],
 })
 export class DetailComponent {

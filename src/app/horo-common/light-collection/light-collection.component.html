@@ -1,0 +1,52 @@
+<ion-row>
+  <ion-col>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>光线集中</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        @if (collections.length > 0) {
+        <ion-list>
+          @for (c of collections; track $index) {
+          <ion-item>
+            <ion-label>
+              <div class="collection-line">
+                <div class="collection-side">
+                  @for (s of c.sources.slice(0, 1); track $index) {
+                  <span [style.font-family]="config.planetFontFamily(s.planet)">{{ config.planetFontString(s.planet) }}</span>
+                  @if (isAspectKind(s.kind)) {
+                  <span [style.font-family]="config.aspectFontFamily()" class="aspect-glyph">{{ config.aspectFontString(s.aspect.aspect_value) }}</span>
+                  } @else {
+                  <span class="kind-tag">{{ kindLabel(s.kind) }}</span>
+                  }
+                  <span class="orb">{{ formatOrb(s.aspect.d) }} 入相</span>
+                  <span class="translate-arrow">→</span>
+                  }
+                </div>
+                <div class="collection-collector">
+                  <span [style.font-family]="config.planetFontFamily(c.collector)">{{ config.planetFontString(c.collector) }}</span>
+                </div>
+                <div class="collection-side">
+                  @for (s of c.sources.slice(1); track $index) {
+                  <span class="translate-arrow">←</span>
+                  <span class="orb">入相 {{ formatOrb(s.aspect.d) }}</span>
+                  @if (isAspectKind(s.kind)) {
+                  <span [style.font-family]="config.aspectFontFamily()" class="aspect-glyph">{{ config.aspectFontString(s.aspect.aspect_value) }}</span>
+                  } @else {
+                  <span class="kind-tag">{{ kindLabel(s.kind) }}</span>
+                  }
+                  <span [style.font-family]="config.planetFontFamily(s.planet)">{{ config.planetFontString(s.planet) }}</span>
+                  }
+                </div>
+              </div>
+            </ion-label>
+          </ion-item>
+          }
+        </ion-list>
+        } @else {
+        <ion-note color="medium">无光线集中</ion-note>
+        }
+      </ion-card-content>
+    </ion-card>
+  </ion-col>
+</ion-row>
