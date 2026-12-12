@@ -13,6 +13,7 @@ import {
 import { calculateMutualReceptions } from '../reception/reception';
 import { DignityKind } from '../reception/reception';
 import { getPlanetHouse } from './house-placement';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 export const DIGNITY_SCORES = {
   rulership: 5,
@@ -124,9 +125,10 @@ export interface PlanetDignity {
 
 export function calculatePlanetDignity(
   planet: Planet,
+  termSystem: TermSystem,
 ): PlanetDignity {
   const { zodiac, long: zodiacDegree } = zodiacLong(planet.long);
-  const lords = getDignityLordsAt(zodiac, zodiacDegree);
+  const lords = getDignityLordsAt(zodiac, zodiacDegree, termSystem);
 
   const isRulership = lords.rulership === planet.name;
   const isExaltation = lords.exaltation === planet.name;
@@ -175,6 +177,7 @@ export function calculatePlanetDignity(
 
 export function calculateAllPlanetDignities(
   planets: DeepReadonly<Planet[]>,
+  termSystem: TermSystem,
 ): Result<PlanetDignity[], string> {
   const sun = planets.find((p) => p.name === PlanetName.Sun);
   if (!sun) {
@@ -185,7 +188,7 @@ export function calculateAllPlanetDignities(
     ok: true,
     value: planets
       .filter((p) => TRADITIONAL_PLANETS.includes(p.name))
-      .map((p) => calculatePlanetDignity(p)),
+      .map((p) => calculatePlanetDignity(p, termSystem)),
   };
 }
 
@@ -492,13 +495,14 @@ export interface PlanetPower {
 
 export function calculateAllPlanetPowers(
   horoscope: DeepReadonly<Horoscope | ReturnHoroscope>,
+  termSystem: TermSystem,
 ): Result<PlanetPower[], string> {
-  const dignityResult = calculateAllPlanetDignities(horoscope.planets);
+  const dignityResult = calculateAllPlanetDignities(horoscope.planets, termSystem);
   if (!dignityResult.ok) {
     return { ok: false, error: dignityResult.error };
   }
 
-  const mutualReceptions = calculateMutualReceptions(horoscope);
+  const mutualReceptions = calculateMutualReceptions(horoscope, termSystem);
 
   const mrMap = new Map<
     PlanetName,
@@ -557,7 +561,7 @@ export function calculateAllPlanetPowers(
     });
   }
 
-  const poFDignity = calculatePlanetDignity(horoscope.part_of_fortune);
+  const poFDignity = calculatePlanetDignity(horoscope.part_of_fortune, termSystem);
   const poFAccidentalResult = calculatePlanetAccidentalPower(
     horoscope.part_of_fortune,
     horoscope,

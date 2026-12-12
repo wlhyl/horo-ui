@@ -46,7 +46,8 @@ import {
   CustomLunarDayProfectionRequest,
   MedievalProfectionRequest,
   ProcessRequest,
-  ReturnRequest,
+  DayProfectionRequest,
+  MonthProfectionRequest,
 } from 'src/app/type/interface/request-data';
 import {
   Direction,
@@ -70,6 +71,7 @@ import { PlanetName } from 'src/app/type/enum/planet';
 import { ProfectionArcToDateMethod } from 'src/app/process/enum/profection-arc-to-date-method';
 import { ProfectionMode } from 'src/app/process/enum/profection-mode';
 import { CustomLunarDayProfectionMethod } from 'src/app/process/enum/custom-lunar-day-profection-method';
+import { TermSystem } from 'src/app/type/enum/term-system';
 import { debounceTime, finalize, Subject, takeUntil } from 'rxjs';
 import { EW, NS } from 'src/app/horo-common/geo/enum';
 import { validateGeo } from 'src/app/utils/geo-validation/geo-validation';
@@ -118,6 +120,11 @@ export class MedievalProfectionComponent
 
   mode: ProfectionMode = ProfectionMode.Medieval;
   viewMode: ViewMode = 'chart';
+
+  // 界系统为组件本地状态，不写入全局存储；初始值取当前全局选择
+  termSystem = this.storage.termSystem;
+
+  readonly termSystemOptions = TermSystem.options();
 
   // workbench 窗口标题变化事件（选中象征星后标题附加象征星）
   @Output() titleChange = new EventEmitter<string>();
@@ -425,6 +432,7 @@ export class MedievalProfectionComponent
         process_date: this.processDate,
         geo: this.geo,
         house: this.house,
+        term_system: this.termSystem,
         method: this.customLunarDayProfectionMethod,
       };
       this.api
@@ -451,11 +459,12 @@ export class MedievalProfectionComponent
       this.mode === ProfectionMode.CustomDay ||
       this.mode === ProfectionMode.CustomMonth
     ) {
-      const requestData: ReturnRequest = {
+      const requestData: DayProfectionRequest | MonthProfectionRequest = {
         native_date: this.nativeDate,
         process_date: this.processDate,
         geo: this.geo,
         house: this.house,
+        term_system: this.termSystem,
       };
       const request$ =
         this.mode === ProfectionMode.CustomDay
@@ -486,6 +495,7 @@ export class MedievalProfectionComponent
         process_date: this.processDate,
         geo: this.geo,
         house: this.house,
+        term_system: this.termSystem,
         arc_to_date_method: this.arcToDateMethod,
       };
       this.api

@@ -91,6 +91,15 @@
           </div>
           }
 
+          <div class="filter-group">
+            <label>界:</label>
+            <ion-select [(ngModel)]="termSystem" [disabled]="isLoading" okText="确定" cancelText="取消">
+              @for (option of termSystemOptions; track option.value) {
+              <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+              }
+            </ion-select>
+          </div>
+
           <ion-button size="small" (click)="updateProcessDate()" [disabled]="isLoading">
             @if (isLoading) {
             <ion-spinner name="crescent"></ion-spinner>
@@ -219,6 +228,15 @@
             </ion-select>
           </div>
           }
+
+          <div class="filter-group">
+            <label>界:</label>
+            <ion-select [(ngModel)]="termSystem" [disabled]="isLoading" okText="确定" cancelText="取消">
+              @for (option of termSystemOptions; track option.value) {
+              <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+              }
+            </ion-select>
+          </div>
 
           <ion-button size="small" (click)="updateProcessDate()" [disabled]="isLoading">
             @if (isLoading) {

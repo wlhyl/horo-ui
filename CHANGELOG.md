@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-12
+
+### Added
+
+- 新增全局界系统（`TermSystem`）选择：托勒密界 / 埃及界，值存于 `HoroStorageService.termSystem`（localStorage `term_system`，默认托勒密界），新建共享选择组件 `term-system-select`
+- 本命/天象/衍生盘表单页（native.page）、推运输入页（process.page）、工作台推运设置面板（input-panel）、主限方向、中世纪小限、象限推运、承诺星盘的筛选行均可切换界系统
+- 新建 `process/enum/term-system.ts` 枚举与 `zodiac.ts` 共享界表函数 `termTable`
+
+### Changed
+
+- 适配 horo-api 界系统参数：主限方向（含太阳弧、每日方向）、中世纪小限（4 种模式）、象限推运共 8 类请求新增必填 `term_system` 字段；自定义日/月小限请求类型改为 `DayProfectionRequest` / `MonthProfectionRequest`
+- 所有涉及界的本地计算跟随全局选择：象限推运图界线、承诺星盘界线与界承诺星（`calculatePtolemyBounds` 更名 `calculateTermBounds`）、尊贵计算链（行星力量、接纳、气质）全链透传 `termSystem`（`getDignityLordsAt` 参数必填）
+- 详情页（app-native-detail，本命/返照/次限盘共用）不含选择框，统一按已选界生成，子组件随界系统变化即时重算
+
 ## [0.54.0] - 2026-12-02
 
 ### Added

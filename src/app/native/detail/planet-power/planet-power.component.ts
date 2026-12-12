@@ -26,6 +26,7 @@ import {
   calculateAllPlanetPowers,
   PlanetPower,
 } from 'src/app/utils/planet-power/planet-power';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 @Component({
   selector: 'app-planet-power',
@@ -37,6 +38,7 @@ import {
 })
 export class PlanetPowerComponent implements OnInit, OnChanges {
   @Input() horoscopeData: Horoscope | ReturnHoroscope | null = null;
+  @Input() termSystem: TermSystem = TermSystem.Ptolemy;
 
   planetPowers: PlanetPower[] = [];
 
@@ -66,7 +68,7 @@ export class PlanetPowerComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.initialized && changes['horoscopeData']) {
+    if (this.initialized && (changes['horoscopeData'] || changes['termSystem'])) {
       this.refresh();
     }
   }
@@ -76,7 +78,7 @@ export class PlanetPowerComponent implements OnInit, OnChanges {
       this.planetPowers = [];
       return;
     }
-    const result = calculateAllPlanetPowers(this.horoscopeData);
+    const result = calculateAllPlanetPowers(this.horoscopeData, this.termSystem);
     if (!result.ok) {
       this.message = result.error;
       this.isAlertOpen = true;

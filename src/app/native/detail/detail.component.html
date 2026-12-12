@@ -1,9 +1,9 @@
 @if (horoscopeData) {
 <div class="detail-content">
   <ion-grid>
-    <app-planet-power [horoscopeData]="horoscopeData"></app-planet-power>
-    <app-reception [horoscopeData]="horoscopeData"></app-reception>
-    <app-temperament [horoscopeData]="horoscopeData"></app-temperament>
+    <app-planet-power [horoscopeData]="horoscopeData" [termSystem]="termSystem"></app-planet-power>
+    <app-reception [horoscopeData]="horoscopeData" [termSystem]="termSystem"></app-reception>
+    <app-temperament [horoscopeData]="horoscopeData" [termSystem]="termSystem"></app-temperament>
     <ion-row>
       <ion-col>
         <ion-card>

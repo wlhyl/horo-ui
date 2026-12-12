@@ -1,5 +1,6 @@
 import { PlanetName } from 'src/app/type/enum/planet';
 import { Zodiac } from 'src/app/type/enum/zodiac';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 /**
  * 七传统行星：日月水金火木土
@@ -310,9 +311,20 @@ export function egyptianTerm(z: Zodiac) {
 }
 
 /**
+ * 按界系统获取星座的界表
+ * @param system 界系统
+ * @param z 星座
+ * @returns 界数组(包含行星和度数)
+ */
+export function termTable(system: TermSystem, z: Zodiac) {
+  return system === TermSystem.Egyptian ? egyptianTerm(z) : ptolemyTerm(z)
+}
+
+/**
  * 给定星座内某度数的全部尊贵主星
  * @param zodiac 星座
  * @param degree 星座内度数 [0, 30)
+ * @param termSystem 界系统
  */
 export interface DignityLords {
   rulership: PlanetName;
@@ -322,8 +334,12 @@ export interface DignityLords {
   face: PlanetName;
 }
 
-export function getDignityLordsAt(zodiac: Zodiac, degree: number): DignityLords {
-  const terms = ptolemyTerm(zodiac);
+export function getDignityLordsAt(
+  zodiac: Zodiac,
+  degree: number,
+  termSystem: TermSystem,
+): DignityLords {
+  const terms = termTable(termSystem, zodiac);
   let term = terms[terms.length - 1].p;
   for (let i = 0; i < terms.length; i++) {
     const start = i === 0 ? 0 : terms[i - 1].d;

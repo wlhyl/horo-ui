@@ -48,6 +48,15 @@
       </ion-select>
     </div>
 
+    <div class="zodiac-selector">
+      <ion-label>界系统：</ion-label>
+      <ion-select [(ngModel)]="termSystem" (ngModelChange)="onTermSystemChange()" okText="确定" cancelText="取消">
+        @for (option of termSystemOptions; track option.value) {
+          <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+        }
+      </ion-select>
+    </div>
+
     <div class="planet-selector">
       <button
         type="button"

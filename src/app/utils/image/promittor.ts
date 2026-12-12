@@ -11,7 +11,8 @@ import { PlanetName } from '../../type/enum/planet';
 import { Zodiac } from '../../type/enum/zodiac';
 import { Drawable } from './horo';
 import { Horoconfig } from '../../services/config/horo-config.service';
-import { ptolemyTerm } from './zodiac';
+import { termTable } from './zodiac';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 // #region Types
 export interface PromittorPoint {
@@ -23,7 +24,7 @@ export interface PromittorPoint {
 export type Selection =
   | { kind: 'none' }
   | { kind: 'planet'; planet: PlanetName }
-  | { kind: 'term'; zodiac: Zodiac; termIndex: number };
+  | { kind: 'term'; zodiac: Zodiac; planet: PlanetName };
 
 // #endregion
 
@@ -31,8 +32,9 @@ export type Selection =
 export function getTermRange(
   zodiac: Zodiac,
   termIndex: number,
+  termSystem: TermSystem,
 ): { start: number; end: number } {
-  const terms = ptolemyTerm(zodiac);
+  const terms = termTable(termSystem, zodiac);
   const start =
     termIndex === 0 ? zodiac * 30 : zodiac * 30 + terms[termIndex - 1].d;
   const end = zodiac * 30 + terms[termIndex].d;
@@ -184,9 +186,9 @@ function isAspectFirst(type: PromittorType): boolean {
 }
 // #endregion
 
-// #region Ptolemy Bounds Drawing
+// #region Bounds Drawing
 // 端口自 quadrant_process.component.ts L416-460
-export function calculatePtolemyBounds(
+export function calculateTermBounds(
   config: Readonly<Horoconfig>,
   opts: {
     cx: number;
@@ -194,15 +196,16 @@ export function calculatePtolemyBounds(
     rInner: number;
     rOuter: number;
     firstCuspLong: number;
-    selectedTerm: { zodiac: Zodiac; termIndex: number } | null;
+    termSystem: TermSystem;
+    selectedTerm: { zodiac: Zodiac; planet: PlanetName } | null;
   },
 ): Drawable[] {
-  const { cx, cy, rInner, rOuter, firstCuspLong, selectedTerm } = opts;
+  const { cx, cy, rInner, rOuter, firstCuspLong, termSystem, selectedTerm } = opts;
   const elements: Drawable[] = [];
 
   for (let i = 0; i < 12; i++) {
     const zodiac = i as Zodiac;
-    const terms = ptolemyTerm(zodiac);
+    const terms = termTable(termSystem, zodiac);
 
     let termStartLong = i * 30;
     for (let j = 0; j < terms.length; j++) {
@@ -232,7 +235,7 @@ export function calculatePtolemyBounds(
       const isSelectedTerm =
         selectedTerm !== null &&
         selectedTerm.zodiac === zodiac &&
-        j === selectedTerm.termIndex;
+        selectedTerm.planet === term.p;
 
       elements.push({
         type: 'text',
@@ -262,10 +265,11 @@ export function calculatePromittorElements(
     cy: number;
     r: number;
     firstCuspLong: number;
+    termSystem: TermSystem;
     selection: Selection;
   },
 ): Drawable[] {
-  const { cx, cy, r, firstCuspLong, selection } = opts;
+  const { cx, cy, r, firstCuspLong, termSystem, selection } = opts;
   const elements: Drawable[] = [];
 
   if (selection.kind === 'none') {
@@ -293,9 +297,13 @@ export function calculatePromittorElements(
     selection.kind === 'planet'
       ? promittors.filter((p) => p.planet === selection.planet)
       : (() => {
+          const termIndex = termTable(termSystem, selection.zodiac).findIndex(
+            (t) => t.p === selection.planet,
+          );
           const { start, end } = getTermRange(
             selection.zodiac,
-            selection.termIndex,
+            termIndex,
+            termSystem,
           );
           return promittors.filter((p) =>
             isInTermRange(p.longitude, start, end),

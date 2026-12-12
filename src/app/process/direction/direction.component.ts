@@ -44,6 +44,7 @@ import { DirectionMethod } from 'src/app/process/enum/direction-method';
 import { ArcToDateMethod } from 'src/app/process/enum/arc-to-date-method';
 import { DirectionMode } from 'src/app/process/enum/direction-mode';
 import { DailyDirectionMethod } from 'src/app/process/enum/daily-direction-method';
+import { TermSystem } from 'src/app/type/enum/term-system';
 import { ActivatedRoute } from '@angular/router';
 import {
   Direction,
@@ -100,6 +101,11 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
   message = '';
 
   mode: DirectionMode = DirectionMode.Primary;
+
+  // 界系统为组件本地状态，不写入全局存储；初始值取当前全局选择
+  termSystem = this.storage.termSystem;
+
+  readonly termSystemOptions = TermSystem.options();
 
   // workbench 窗口标题变化事件（选中象征星后标题附加象征星）
   @Output() titleChange = new EventEmitter<string>();
@@ -397,6 +403,7 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
             },
             geo: this.geo,
             method: this.dailyDirectionMethod,
+            term_system: this.termSystem,
             house: this.house,
           };
           return this.api.dailyDirection(dailyDirectionRequest);
@@ -406,6 +413,7 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
       request$ = this.api.solarArc({
         native_date: this.nativeDate,
         geo: this.geo,
+        term_system: this.termSystem,
         house: this.house,
       });
     } else {
@@ -414,6 +422,7 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
         geo: this.geo,
         method: this.directionMethod,
         arc_to_date_method: this.arcToDateMethod,
+        term_system: this.termSystem,
         house: this.house,
       });
     }

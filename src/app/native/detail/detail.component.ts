@@ -18,6 +18,8 @@ import {
 } from '@ionic/angular';
 import { Horoscope, ReturnHoroscope } from 'src/app/type/interface/response-data';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
+import { HoroStorageService } from 'src/app/services/horostorage/horostorage.service';
+import { TermSystem } from 'src/app/type/enum/term-system';
 import {
   degNorm,
   degreeToDMS,
@@ -67,7 +69,13 @@ export class DetailComponent {
 
   constructor(
     public config: Horoconfig,
+    private storage: HoroStorageService,
   ) {}
+
+  // 界系统跟随全局选择，由各使用方页面提供选择入口
+  get termSystem(): TermSystem {
+    return this.storage.termSystem;
+  }
 
   // 计算所有 Lot（视力点、子女点），含相位、映点、反映点
   get lots(): Lot[] {

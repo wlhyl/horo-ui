@@ -34,6 +34,7 @@ import {
   TemperamentContributor,
   TemperamentSummary,
 } from 'src/app/utils/temperament/temperament';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 @Component({
   selector: 'app-temperament',
@@ -45,6 +46,7 @@ import {
 })
 export class TemperamentComponent implements OnInit, OnChanges {
   @Input() horoscopeData: Horoscope | ReturnHoroscope | null = null;
+  @Input() termSystem: TermSystem = TermSystem.Ptolemy;
 
   temperamentContributors: TemperamentContributor[] = [];
   temperamentError = '';
@@ -80,7 +82,7 @@ export class TemperamentComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.initialized && changes['horoscopeData']) {
+    if (this.initialized && (changes['horoscopeData'] || changes['termSystem'])) {
       this.refresh();
     }
   }
@@ -91,7 +93,7 @@ export class TemperamentComponent implements OnInit, OnChanges {
       this.temperamentError = '';
       return;
     }
-    const result = calculateTemperamentContributors(this.horoscopeData);
+    const result = calculateTemperamentContributors(this.horoscopeData, this.termSystem);
     if (!result.ok) {
       this.temperamentError = result.error;
       this.temperamentContributors = [];

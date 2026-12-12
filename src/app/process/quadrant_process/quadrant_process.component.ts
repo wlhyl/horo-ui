@@ -74,7 +74,8 @@ import {
   calculateHouseElements,
   calculatePlanetElements,
 } from 'src/app/utils/image/horo';
-import { ptolemyTerm } from 'src/app/utils/image/zodiac';
+import { termTable } from 'src/app/utils/image/zodiac';
+import { TermSystem } from 'src/app/type/enum/term-system';
 import { Zodiac } from 'src/app/type/enum/zodiac';
 import { CanvasResizeHelper } from 'src/app/utils/image/canvas-resize-helper';
 import { addIcons } from 'ionicons';
@@ -120,6 +121,11 @@ export class QuadrantProcessComponent
 
   quadrantData: Array<QuadrantProcess> = [];
   isLoading = false;
+
+  // 界系统为组件本地状态，不写入全局存储；初始值取当前全局选择
+  termSystem = this.storage.termSystem;
+
+  readonly termSystemOptions = TermSystem.options();
 
   nativeDate: DateRequest = structuredClone(this.horoData.date);
   processDate: DateRequest = structuredClone(this.processData.date);
@@ -309,6 +315,7 @@ export class QuadrantProcessComponent
       date: this.nativeDate,
       geo: this.geo,
       house: this.house,
+      term_system: this.termSystem,
     };
 
     this.isLoading = true;
@@ -436,7 +443,7 @@ export class QuadrantProcessComponent
 
     for (let i = 0; i < 12; i++) {
       const zodiac = i as Zodiac;
-      const terms = ptolemyTerm(zodiac);
+      const terms = termTable(this.termSystem, zodiac);
 
       let termStartLong = i * 30;
       for (const term of terms) {

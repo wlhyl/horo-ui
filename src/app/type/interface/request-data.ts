@@ -5,6 +5,7 @@ import { ProfectionArcToDateMethod } from '../../process/enum/profection-arc-to-
 import { DailyDirectionMethod } from '../../process/enum/daily-direction-method';
 import { SecondaryProgressionMethod } from '../../process/enum/secondary-progression-method';
 import { CustomLunarDayProfectionMethod } from '../../process/enum/custom-lunar-day-profection-method';
+import { TermSystem } from '../enum/term-system';
 import { PlanetName } from '../enum/planet';
 import {
   HistoricalHouseCusp,
@@ -138,6 +139,9 @@ export interface DirectionRequest {
   // 弧转日期换算方式
   arc_to_date_method: ArcToDateMethod;
 
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
+
   // 宫位系统
   house: string;
 }
@@ -151,6 +155,9 @@ export interface SolarArcRequest {
 
   // 出生地大地经纬度
   geo: GeoRequest;
+
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
 
   // 宫位系统
   house: string;
@@ -186,6 +193,9 @@ export interface DailyDirectionRequest {
   // 方向弧算法
   method: DailyDirectionMethod;
 
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
+
   // 宫位系统
   house: string;
 }
@@ -214,6 +224,8 @@ export interface QuadrantProcessRequest {
   date: DateRequest;
   geo: GeoRequest;
   house: string;
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
 }
 
 /**
@@ -229,6 +241,8 @@ export interface MedievalProfectionRequest {
   process_date: DateRequest;
   geo: GeoRequest;
   house: string;
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
   arc_to_date_method: ProfectionArcToDateMethod;
 }
 
@@ -244,8 +258,26 @@ export interface CustomLunarDayProfectionRequest {
   geo: GeoRequest;
   // 宫位系统
   house: string;
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
   // 日小限行星推运度数算法
   method: CustomLunarDayProfectionMethod;
+}
+
+/**
+ * 自定义日小限请求
+ */
+export interface DayProfectionRequest extends ReturnRequest {
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
+}
+
+/**
+ * 自定义月小限请求
+ */
+export interface MonthProfectionRequest extends ReturnRequest {
+  // 界系统，Ptolemy：托勒密界，Egyptian：埃及界
+  term_system: TermSystem;
 }
 
 /**

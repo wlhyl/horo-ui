@@ -28,6 +28,7 @@ import {
   MutualReception,
   Reception,
 } from 'src/app/utils/reception/reception';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 @Component({
   selector: 'app-reception',
@@ -39,6 +40,7 @@ import {
 })
 export class ReceptionComponent implements OnInit, OnChanges {
   @Input() horoscopeData: Horoscope | ReturnHoroscope | null = null;
+  @Input() termSystem: TermSystem = TermSystem.Ptolemy;
   receptions: Reception[] = [];
   mutualReceptions: MutualReception[] = [];
   private initialized = false;
@@ -51,7 +53,7 @@ export class ReceptionComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.initialized && changes['horoscopeData']) {
+    if (this.initialized && (changes['horoscopeData'] || changes['termSystem'])) {
       this.refresh();
     }
   }
@@ -68,7 +70,7 @@ export class ReceptionComponent implements OnInit, OnChanges {
       this.mutualReceptions = [];
       return;
     }
-    this.receptions = calculateReceptions(this.horoscopeData);
-    this.mutualReceptions = calculateMutualReceptions(this.horoscopeData);
+    this.receptions = calculateReceptions(this.horoscopeData, this.termSystem);
+    this.mutualReceptions = calculateMutualReceptions(this.horoscopeData, this.termSystem);
   }
 }

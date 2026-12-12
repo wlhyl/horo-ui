@@ -10,6 +10,7 @@ import {
   findChartAlmuten,
 } from '../planet-power/planet-power';
 import { getPlanetHouse } from '../planet-power/house-placement';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 export enum Quality {
   Hot = 'hot',
@@ -153,10 +154,12 @@ function toContributor(
 /**
  * 计算气质贡献者列表（按传统体液学说收集影响气质的行星与星座）
  * @param horo 星盘数据
+ * @param termSystem 界系统
  * @returns 成功时返回贡献者列表，失败时返回错误信息（如缺少太阳或月亮）
  */
 export function calculateTemperamentContributors(
   horo: DeepReadonly<Horoscope | ReturnHoroscope>,
+  termSystem: TermSystem,
 ): Result<TemperamentContributor[], string> {
   const sun = horo.planets.find((p) => p.name === PlanetName.Sun);
   const moon = horo.planets.find((p) => p.name === PlanetName.Moon);
@@ -211,7 +214,7 @@ export function calculateTemperamentContributors(
 
   addPlanet(PlanetName.Sun, '太阳');
 
-  const dignityResult = calculateAllPlanetDignities(horo.planets);
+  const dignityResult = calculateAllPlanetDignities(horo.planets, termSystem);
   if (dignityResult.ok) {
     const almuten = findChartAlmuten(dignityResult.value);
     if (almuten) addPlanet(almuten.planet.name, '星盘主星');

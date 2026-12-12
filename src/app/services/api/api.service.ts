@@ -16,6 +16,8 @@ import {
   QuadrantProcessLongitudeRequest,
   MedievalProfectionRequest,
   CustomLunarDayProfectionRequest,
+  DayProfectionRequest,
+  MonthProfectionRequest,
   HistoricalHoroRequest,
   SecondaryProgressionRequest,
   DerivedHoroRequest,
@@ -116,7 +118,7 @@ export class ApiService {
    * @returns 获取自定义日小限
    */
   public customDayProfection(
-    data: ReturnRequest,
+    data: DayProfectionRequest,
   ): Observable<MedievalProfection> {
     return this.http.post<MedievalProfection>(
       `${this.url}/process/profection/custom/day`,
@@ -129,7 +131,7 @@ export class ApiService {
    * @returns 获取自定义月小限
    */
   public customMonthProfection(
-    data: ReturnRequest,
+    data: MonthProfectionRequest,
   ): Observable<MedievalProfection> {
     return this.http.post<MedievalProfection>(
       `${this.url}/process/profection/custom/month`,

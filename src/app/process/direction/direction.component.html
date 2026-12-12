@@ -79,6 +79,15 @@
         }
 
         <div class="filter-group">
+          <label>界:</label>
+          <ion-select [(ngModel)]="termSystem" [disabled]="isLoading" okText="确定" cancelText="取消">
+            @for (option of termSystemOptions; track option.value) {
+            <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+            }
+          </ion-select>
+        </div>
+
+        <div class="filter-group">
           <label>宫位:</label>
           <ion-select [(ngModel)]="house" [disabled]="isLoading">
             @for (h of config.houses; track h) {

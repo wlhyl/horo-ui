@@ -59,6 +59,15 @@
               [(second)]="processDate.second"></horo-date-time>
           </div>
 
+          <div class="filter-group">
+            <label>界:</label>
+            <ion-select [(ngModel)]="termSystem" [disabled]="isLoading" okText="确定" cancelText="取消">
+              @for (option of termSystemOptions; track option.value) {
+              <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+              }
+            </ion-select>
+          </div>
+
           <ion-button size="small" (click)="updateProcessDate()" [disabled]="isLoading">
             计算
           </ion-button>

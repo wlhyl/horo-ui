@@ -6,6 +6,7 @@ import { ProfectionArcToDateMethod } from 'src/app/process/enum/profection-arc-t
 import { DailyDirectionMethod } from 'src/app/process/enum/daily-direction-method';
 import { SecondaryProgressionMethod } from 'src/app/process/enum/secondary-progression-method';
 import { CustomLunarDayProfectionMethod } from 'src/app/process/enum/custom-lunar-day-profection-method';
+import { TermSystem } from 'src/app/type/enum/term-system';
 import { DeepReadonly } from 'src/app/type/interface/deep-readonly';
 import {
   HoroRequest,
@@ -35,6 +36,7 @@ export class HoroStorageService {
   private _synastryData!: HoroRequest;
   private _eventData!: HoroRequest;
   private _derivedPlanetName!: PlanetName;
+  private _termSystem!: TermSystem;
   private _isNanLuoBeiJi!: boolean;
   private _historicalData!: HistoricalStorageData;
 
@@ -44,6 +46,7 @@ export class HoroStorageService {
     this._initSynastryData();
     this._initEventData();
     this._initDerivedData();
+    this._initTermSystem();
     this._initIsNanLuoBeiJi();
     this._initHistoricalData();
   }
@@ -93,6 +96,15 @@ export class HoroStorageService {
     localStorage.setItem('derived_planet_name', JSON.stringify(planet));
   }
 
+  public get termSystem(): TermSystem {
+    return this._termSystem;
+  }
+
+  public set termSystem(system: TermSystem) {
+    this._termSystem = system;
+    localStorage.setItem('term_system', JSON.stringify(system));
+  }
+
   public get isNanLuoBeiJi(): boolean {
     return this._isNanLuoBeiJi;
   }
@@ -117,6 +129,7 @@ export class HoroStorageService {
     localStorage.removeItem('synastry_data');
     localStorage.removeItem('event_data');
     localStorage.removeItem('derived_planet_name');
+    localStorage.removeItem('term_system');
     localStorage.removeItem('node_name_option');
     localStorage.removeItem('historical_data');
     this._initHoroData();
@@ -124,6 +137,7 @@ export class HoroStorageService {
     this._initSynastryData();
     this._initEventData();
     this._initDerivedData();
+    this._initTermSystem();
     this._initIsNanLuoBeiJi();
     this._initHistoricalData();
   }
@@ -259,6 +273,14 @@ export class HoroStorageService {
   private _initDerivedData() {
     const planet = this._getParsedItem<PlanetName>('derived_planet_name');
     this._derivedPlanetName = planet ?? PlanetName.Sun;
+  }
+
+  private _initTermSystem() {
+    const system = this._getParsedItem<TermSystem>('term_system');
+    this._termSystem =
+      system === TermSystem.Ptolemy || system === TermSystem.Egyptian
+        ? system
+        : TermSystem.Ptolemy;
   }
 
   private nowDate() {

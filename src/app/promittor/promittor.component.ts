@@ -26,6 +26,7 @@ import {
   IonToolbar,
   Platform,
 } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
 import { finalize, Subject } from 'rxjs';
 import { StaticCanvas } from 'fabric';
 
@@ -49,11 +50,12 @@ import {
 import {
   calculatePromittors,
   calculatePromittorElements,
-  calculatePtolemyBounds,
+  calculateTermBounds,
   PromittorPoint,
   Selection,
 } from 'src/app/utils/image/promittor';
-import { ptolemyTerm } from 'src/app/utils/image/zodiac';
+import { termTable } from 'src/app/utils/image/zodiac';
+import { TermSystem } from 'src/app/type/enum/term-system';
 import { CanvasResizeHelper } from 'src/app/utils/image/canvas-resize-helper';
 
 @Component({
@@ -61,7 +63,7 @@ import { CanvasResizeHelper } from 'src/app/utils/image/canvas-resize-helper';
   templateUrl: './promittor.component.html',
   styleUrls: ['./promittor.component.scss'],
   standalone: true,
-  imports: [IonAlert, IonBackButton, IonButtons, IonContent, IonHeader, IonLabel, IonSelect, IonSelectOption, IonSpinner, IonTitle, IonToolbar, HoroCommonModule],
+  imports: [IonAlert, IonBackButton, IonButtons, IonContent, IonHeader, IonLabel, IonSelect, IonSelectOption, IonSpinner, IonTitle, IonToolbar, FormsModule, HoroCommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PromittorComponent
@@ -118,11 +120,16 @@ export class PromittorComponent
     PlanetName.PartOfFortune,
   ];
 
+  // 界系统为组件本地状态，不写入全局存储；初始值取当前全局选择
+  termSystem = this.storage.termSystem;
+
+  readonly termSystemOptions = TermSystem.options();
+
   get selectablePlanets(): PlanetName[] {
     if (this.selectedZodiac === null) {
       return PromittorComponent.ALL_PLANETS;
     }
-    return ptolemyTerm(this.selectedZodiac).map((t) => t.p);
+    return termTable(this.termSystem, this.selectedZodiac).map((t) => t.p);
   }
 
   constructor(
@@ -264,15 +271,16 @@ export class PromittorComponent
         : [];
 
     const noteElements = calculateNotesElements(this.horoscoData, this.config);
-    const ptolemyElements = calculatePtolemyBounds(this.config, {
+    const termElements = calculateTermBounds(this.config, {
       cx,
       cy,
       rInner: rPtolemyIn,
       rOuter: rPtolemyOut,
       firstCuspLong,
+      termSystem: this.termSystem,
       selectedTerm:
         this.selection.kind === 'term'
-          ? { zodiac: this.selection.zodiac, termIndex: this.selection.termIndex }
+          ? { zodiac: this.selection.zodiac, planet: this.selection.planet }
           : null,
     });
     // 选中行星/界时承诺星显示在内圈(r1)，否则显示在外圈色点(rPromittor)
@@ -284,6 +292,7 @@ export class PromittorComponent
         cy,
         r: this.selection.kind === 'none' ? rPromittor : r1,
         firstCuspLong,
+        termSystem: this.termSystem,
         selection: this.selection,
       },
     );
@@ -306,7 +315,7 @@ export class PromittorComponent
         ...houseElements,
         ...planetElements,
         ...noteElements,
-        ...ptolemyElements,
+        ...termElements,
         ...promittorElements,
         ...outerCircle,
       ],
@@ -316,28 +325,31 @@ export class PromittorComponent
     this.resizeHelper.onDraw();
   }
 
+  onTermSystemChange() {
+    // 界选择按行星保存，行星集合两表一致，切换后无需调整
+    this.drawChart();
+    this.cdr.markForCheck();
+  }
+
   onSelectZodiac(zodiac: Zodiac | null) {
     // 提取当前选中的行星（行星模式或界模式）
     let currentPlanet: PlanetName | null = null;
     if (this.selection.kind === 'planet') {
       currentPlanet = this.selection.planet;
     } else if (this.selection.kind === 'term') {
-      currentPlanet = ptolemyTerm(this.selection.zodiac)[
-        this.selection.termIndex
-      ].p;
+      currentPlanet = this.selection.planet;
     }
 
     this.selectedZodiac = zodiac;
 
     // 在新上下文中保留选中行星
     if (currentPlanet !== null && zodiac !== null) {
-      const termIndex = ptolemyTerm(zodiac).findIndex(
+      const hasTerm = termTable(this.termSystem, zodiac).some(
         (t) => t.p === currentPlanet,
       );
-      this.selection =
-        termIndex !== -1
-          ? { kind: 'term', zodiac, termIndex }
-          : { kind: 'none' };
+      this.selection = hasTerm
+        ? { kind: 'term', zodiac, planet: currentPlanet }
+        : { kind: 'none' };
     } else if (currentPlanet !== null && zodiac === null) {
       this.selection = { kind: 'planet', planet: currentPlanet };
     } else {
@@ -353,10 +365,7 @@ export class PromittorComponent
       return this.selection.planet === planet;
     }
     if (this.selection.kind === 'term') {
-      const term = ptolemyTerm(this.selection.zodiac)[
-        this.selection.termIndex
-      ];
-      return term.p === planet;
+      return this.selection.planet === planet;
     }
     return false;
   }
@@ -366,21 +375,23 @@ export class PromittorComponent
       this.selection = { kind: 'none' };
     } else if (this.selectedZodiac !== null) {
       // 星座已选：进入界模式
-      const termIndex = ptolemyTerm(this.selectedZodiac).findIndex(
+      const hasTerm = termTable(this.termSystem, this.selectedZodiac).some(
         (t) => t.p === planet,
       );
       if (
         this.selection.kind === 'term' &&
         this.selection.zodiac === this.selectedZodiac &&
-        this.selection.termIndex === termIndex
+        this.selection.planet === planet
       ) {
         this.selection = { kind: 'none' };
-      } else {
+      } else if (hasTerm) {
         this.selection = {
           kind: 'term',
           zodiac: this.selectedZodiac,
-          termIndex,
+          planet,
         };
+      } else {
+        this.selection = { kind: 'none' };
       }
     } else {
       // 星座未选：原行星模式

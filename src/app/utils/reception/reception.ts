@@ -4,6 +4,7 @@ import { Aspect, Horoscope, ReturnHoroscope } from '../../type/interface/respons
 import { DeepReadonly } from '../../type/interface/deep-readonly';
 import { zodiacLong } from '../horo-math/horo-math';
 import { getDignityLordsAt, TRADITIONAL_PLANETS } from '../image/zodiac';
+import { TermSystem } from 'src/app/type/enum/term-system';
 
 /**
  * 可被接纳的星体：七传统行星 + 福点 + 四轴（ASC/DSC/MC/IC）
@@ -67,14 +68,16 @@ export interface MutualReception {
  * @param planet  待判定的星体名称
  * @param zodiac  目标位置所在的黄道星座
  * @param degree  目标位置在星座内的度数（0–30）
+ * @param termSystem 界系统
  * @returns 该星体在给定位置拥有的所有尊贵种类，无尊贵时返回空数组
  */
 export function getDignitiesOf(
   planet: PlanetName,
   zodiac: Zodiac,
   degree: number,
+  termSystem: TermSystem,
 ): DignityKind[] {
-  const lords = getDignityLordsAt(zodiac, degree);
+  const lords = getDignityLordsAt(zodiac, degree, termSystem);
   const result: DignityKind[] = [];
   if (lords.rulership === planet) result.push(DignityKind.Rulership);
   if (lords.exaltation === planet) result.push(DignityKind.Exaltation);
@@ -99,6 +102,7 @@ function buildBodyLongMap(
 function considerReception(
   aspect: DeepReadonly<Aspect>,
   longMap: Map<PlanetName, number>,
+  termSystem: TermSystem,
   reverse = false,
 ): Reception | null {
   const receiver: PlanetName = reverse ? aspect.p1 : aspect.p0;
@@ -112,7 +116,7 @@ function considerReception(
   if (long === undefined) return null;
 
   const { zodiac, long: degree } = zodiacLong(long);
-  const dignities = getDignitiesOf(receiver, zodiac, degree);
+  const dignities = getDignitiesOf(receiver, zodiac, degree, termSystem);
   if (dignities.length === 0) return null;
 
   return { receiver, received, dignities, aspect };
@@ -120,17 +124,19 @@ function considerReception(
 
 export function calculateReceptions(
   horoscope: DeepReadonly<Horoscope | ReturnHoroscope>,
+  termSystem: TermSystem,
 ): Reception[] {
   const longMap = buildBodyLongMap(horoscope);
 
   return horoscope.aspects.flatMap(aspect =>
-    [considerReception(aspect, longMap),
-     considerReception(aspect, longMap, true),
+    [considerReception(aspect, longMap, termSystem),
+     considerReception(aspect, longMap, termSystem, true),
     ].filter((r): r is Reception => r !== null));
 }
 
 export function calculateMutualReceptions(
   horoscope: DeepReadonly<Horoscope | ReturnHoroscope>,
+  termSystem: TermSystem,
 ): MutualReception[] {
   const longMap = buildBodyLongMap(horoscope);
   const result: MutualReception[] = [];
@@ -147,8 +153,8 @@ export function calculateMutualReceptions(
 
       const aPos = zodiacLong(aLong);
       const bPos = zodiacLong(bLong);
-      const aDignities = getDignitiesOf(a, bPos.zodiac, bPos.long);
-      const bDignities = getDignitiesOf(b, aPos.zodiac, aPos.long);
+      const aDignities = getDignitiesOf(a, bPos.zodiac, bPos.long, termSystem);
+      const bDignities = getDignitiesOf(b, aPos.zodiac, aPos.long, termSystem);
       if (aDignities.length > 0 && bDignities.length > 0) {
         result.push({ a, b, aDignities, bDignities });
       }
