@@ -248,6 +248,9 @@
               @if (getAntisciaInfo(item.promittor); as antiscia) {
               {{ antiscia }}
               }
+              @if (getLatitudeFlag(item.promittor); as latFlag) {
+              {{ latFlag }}
+              }
               @let cusp = getCusp(item.promittor);
               @if (cusp !== null) {
               {{ cusp }}C

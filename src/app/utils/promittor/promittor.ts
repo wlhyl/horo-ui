@@ -34,6 +34,7 @@ export function getPromittorPlanet(promittor: Promittor): PlanetName | null {
   if ('sinisterSquare' in promittor) return promittor.sinisterSquare;
   if ('dexterSquare' in promittor) return promittor.dexterSquare;
   if ('opposition' in promittor) return promittor.opposition;
+  if ('oppositionLat' in promittor) return promittor.oppositionLat;
   if ('term' in promittor) return promittor.term[0];
   if ('antiscoins' in promittor) return promittor.antiscoins;
   if ('contraantiscias' in promittor) return promittor.contraantiscias;
@@ -51,6 +52,7 @@ export function getPromittorAspect(
   if ('sinisterSquare' in promittor) return { aspect: 90, isLeft: true };
   if ('dexterSquare' in promittor) return { aspect: 90, isLeft: false };
   if ('opposition' in promittor) return { aspect: 180, isLeft: true };
+  if ('oppositionLat' in promittor) return { aspect: 180, isLeft: true };
   if ('antiscoins' in promittor) return { aspect: 0, isLeft: true };
   if ('contraantiscias' in promittor) return { aspect: 0, isLeft: true };
   return null;
@@ -64,6 +66,11 @@ export function getCuspInfo(promittor: Promittor): number | null {
 export function getAntisciaInfo(promittor: Promittor): string | null {
   if ('antiscoins' in promittor) return 'Ant';
   if ('contraantiscias' in promittor) return 'C-Ant';
+  return null;
+}
+
+export function getLatitudeFlag(promittor: Promittor): string | null {
+  if ('oppositionLat' in promittor) return 'lat';
   return null;
 }
 

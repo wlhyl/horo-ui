@@ -57,6 +57,7 @@ import {
 import { degreeToDMS } from 'src/app/utils/horo-math/horo-math';
 import {
   getAntisciaInfo as getAntisciaInfoUtil,
+  getLatitudeFlag as getLatitudeFlagUtil,
   getCuspInfo as getCuspInfoUtil,
   getPromittorAspect as getPromittorAspectUtil,
   getPromittorPlanet as getPromittorPlanetUtil,
@@ -574,6 +575,10 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
 
   getAntisciaInfo(promittor: Promittor): string | null {
     return getAntisciaInfoUtil(promittor);
+  }
+
+  getLatitudeFlag(promittor: Promittor): string | null {
+    return getLatitudeFlagUtil(promittor);
   }
 
   getCusp(promittor: Promittor): number | null {

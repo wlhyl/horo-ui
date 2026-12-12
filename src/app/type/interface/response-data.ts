@@ -304,6 +304,7 @@ export type Promittor =
   | { sinisterSquare: PlanetName }
   | { dexterSquare: PlanetName }
   | { opposition: PlanetName }
+  | { oppositionLat: PlanetName }
   | { term: [PlanetName, number] }
   | { antiscoins: PlanetName }
   | { contraantiscias: PlanetName }
@@ -378,6 +379,7 @@ export enum PromittorType {
   SinisterSquare = 'sinisterSquare',
   DexterSquare = 'dexterSquare',
   Opposition = 'opposition',
+  OppositionLat = 'oppositionLat',
   Term = 'term',
   Antiscoins = 'antiscoins',
   Contraantiscias = 'contraantiscias',
@@ -395,6 +397,7 @@ export namespace PromittorType {
     [PromittorType.SinisterSquare]: '左刑',
     [PromittorType.DexterSquare]: '右刑',
     [PromittorType.Opposition]: '对冲',
+    [PromittorType.OppositionLat]: '对冲（纬度）',
     [PromittorType.Term]: '界',
     [PromittorType.Antiscoins]: '映点',
     [PromittorType.Contraantiscias]: '反映点',

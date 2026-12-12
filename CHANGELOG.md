@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- 主向推运适配 horo-api 新增的带纬度对冲相（`Promittor::OppositionLat`）：`Promittor` 联合类型与 `PromittorType` 枚举新增 `oppositionLat`（筛选命名「对冲（纬度）」），方向表显示 `☍ lat 行星` 标记；仅主向推运返回该类型，世俗向运、每日方向、太阳弧、小限、象限推运不受影响
+
 ## [0.55.0] - 2026-12-12
 
 ### Added
