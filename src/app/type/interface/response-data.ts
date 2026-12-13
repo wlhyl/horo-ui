@@ -297,6 +297,7 @@ export interface FirdariaSubPeriod {
 
 export type Promittor =
   | { conjunction: PlanetName }
+  | { conjunctionLat: PlanetName }
   | { sinisterTrine: PlanetName }
   | { dexterTrine: PlanetName }
   | { sinisterSextile: PlanetName }
@@ -372,6 +373,7 @@ export interface MedievalProfection {
  */
 export enum PromittorType {
   Conjunction = 'conjunction',
+  ConjunctionLat = 'conjunctionLat',
   SinisterTrine = 'sinisterTrine',
   DexterTrine = 'dexterTrine',
   SinisterSextile = 'sinisterSextile',
@@ -390,6 +392,7 @@ export enum PromittorType {
 export namespace PromittorType {
   const nameMap: { [key in PromittorType]: string } = {
     [PromittorType.Conjunction]: '合相',
+    [PromittorType.ConjunctionLat]: '合相（纬度）',
     [PromittorType.SinisterTrine]: '左三合',
     [PromittorType.DexterTrine]: '右三合',
     [PromittorType.SinisterSextile]: '左六合',

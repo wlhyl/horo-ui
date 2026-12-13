@@ -27,6 +27,7 @@ export function getTermInfo(
 
 export function getPromittorPlanet(promittor: Promittor): PlanetName | null {
   if ('conjunction' in promittor) return promittor.conjunction;
+  if ('conjunctionLat' in promittor) return promittor.conjunctionLat;
   if ('sinisterTrine' in promittor) return promittor.sinisterTrine;
   if ('dexterTrine' in promittor) return promittor.dexterTrine;
   if ('sinisterSextile' in promittor) return promittor.sinisterSextile;
@@ -45,6 +46,7 @@ export function getPromittorAspect(
   promittor: Promittor,
 ): { aspect: number; isLeft: boolean } | null {
   if ('conjunction' in promittor) return { aspect: 0, isLeft: true };
+  if ('conjunctionLat' in promittor) return { aspect: 0, isLeft: true };
   if ('sinisterTrine' in promittor) return { aspect: 120, isLeft: true };
   if ('dexterTrine' in promittor) return { aspect: 120, isLeft: false };
   if ('sinisterSextile' in promittor) return { aspect: 60, isLeft: true };
@@ -70,6 +72,7 @@ export function getAntisciaInfo(promittor: Promittor): string | null {
 }
 
 export function getLatitudeFlag(promittor: Promittor): string | null {
+  if ('conjunctionLat' in promittor) return 'lat';
   if ('oppositionLat' in promittor) return 'lat';
   return null;
 }
