@@ -308,7 +308,9 @@ export type Promittor =
   | { oppositionLat: PlanetName }
   | { term: [PlanetName, number] }
   | { antiscoins: PlanetName }
+  | { antiscoinsLat: PlanetName }
   | { contraantiscias: PlanetName }
+  | { contraantisciasLat: PlanetName }
   | { cusp: number }
   | { sign: number };
 
@@ -384,7 +386,9 @@ export enum PromittorType {
   OppositionLat = 'oppositionLat',
   Term = 'term',
   Antiscoins = 'antiscoins',
+  AntiscoinsLat = 'antiscoinsLat',
   Contraantiscias = 'contraantiscias',
+  ContraantisciasLat = 'contraantisciasLat',
   Cusp = 'cusp',
   Sign = 'sign',
 }
@@ -403,7 +407,9 @@ export namespace PromittorType {
     [PromittorType.OppositionLat]: '对冲（纬度）',
     [PromittorType.Term]: '界',
     [PromittorType.Antiscoins]: '映点',
+    [PromittorType.AntiscoinsLat]: '映点（纬度）',
     [PromittorType.Contraantiscias]: '反映点',
+    [PromittorType.ContraantisciasLat]: '反映点（纬度）',
     [PromittorType.Cusp]: '宫头',
     [PromittorType.Sign]: '星座',
   };
