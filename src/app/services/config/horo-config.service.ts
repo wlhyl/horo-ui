@@ -87,6 +87,9 @@ export class Horoconfig {
       // 30度相（次要相位）
       case 30:
         return 'i';
+      // 36度相（次要相位），相位字体无对应字形，直接以36°显示
+      case 36:
+        return '36°';
       default:
         return '';
     }
@@ -114,6 +117,18 @@ export class Horoconfig {
    * @returns 相位字体
    */
   public aspectFontFamily(): string {
+    return this.astrologyFont;
+  }
+
+  /**
+   * 相位显示字体，无对应字形的相位（如36度相）使用文本字体
+   * @param aspect 相位值
+   * @returns 相位的显示字体
+   */
+  public aspectDisplayFontFamily(aspect: number): string {
+    if (aspect === 36) {
+      return this.textFont;
+    }
     return this.astrologyFont;
   }
 

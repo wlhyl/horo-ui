@@ -44,6 +44,9 @@ export function getPromittorPlanet(promittor: Promittor): PlanetName | null {
   // 30度相（次要相位）
   if ('sinisterSemisextile' in promittor) return promittor.sinisterSemisextile;
   if ('dexterSemisextile' in promittor) return promittor.dexterSemisextile;
+  // 36度相（次要相位）
+  if ('sinisterNovile' in promittor) return promittor.sinisterNovile;
+  if ('dexterNovile' in promittor) return promittor.dexterNovile;
   return null;
 }
 
@@ -67,6 +70,9 @@ export function getPromittorAspect(
   // 30度相（次要相位）
   if ('sinisterSemisextile' in promittor) return { aspect: 30, isLeft: true };
   if ('dexterSemisextile' in promittor) return { aspect: 30, isLeft: false };
+  // 36度相（次要相位）
+  if ('sinisterNovile' in promittor) return { aspect: 36, isLeft: true };
+  if ('dexterNovile' in promittor) return { aspect: 36, isLeft: false };
   return null;
 }
 

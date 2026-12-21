@@ -315,7 +315,10 @@ export type Promittor =
   | { sign: number }
   // 30度相（次要相位）
   | { sinisterSemisextile: PlanetName }
-  | { dexterSemisextile: PlanetName };
+  | { dexterSemisextile: PlanetName }
+  // 36度相（次要相位）
+  | { sinisterNovile: PlanetName }
+  | { dexterNovile: PlanetName };
 
 export type Significator =
   | { planet: PlanetName }
@@ -397,6 +400,9 @@ export enum PromittorType {
   // 30度相（次要相位）
   SinisterSemisextile = 'sinisterSemisextile',
   DexterSemisextile = 'dexterSemisextile',
+  // 36度相（次要相位）
+  SinisterNovile = 'sinisterNovile',
+  DexterNovile = 'dexterNovile',
 }
 
 export namespace PromittorType {
@@ -420,6 +426,8 @@ export namespace PromittorType {
     [PromittorType.Sign]: '星座',
     [PromittorType.SinisterSemisextile]: '左半六合',
     [PromittorType.DexterSemisextile]: '右半六合',
+    [PromittorType.SinisterNovile]: '左36度',
+    [PromittorType.DexterNovile]: '右36度',
   };
 
   export function name(type: PromittorType): string {

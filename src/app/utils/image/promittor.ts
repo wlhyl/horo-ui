@@ -144,6 +144,18 @@ export function calculatePromittors(
       type: PromittorType.DexterSemisextile,
       longitude: degNorm(long - 30),
     });
+
+    // 36度相（次要相位）
+    result.push({
+      planet: planet.name,
+      type: PromittorType.SinisterNovile,
+      longitude: degNorm(long + 36),
+    });
+    result.push({
+      planet: planet.name,
+      type: PromittorType.DexterNovile,
+      longitude: degNorm(long - 36),
+    });
   }
 
   return result;
@@ -157,11 +169,13 @@ function getPromittorColor(type: PromittorType): string {
     case PromittorType.SinisterSquare:
     case PromittorType.SinisterTrine:
     case PromittorType.SinisterSemisextile:
+    case PromittorType.SinisterNovile:
       return '#1a73e8'; // 蓝 - 左相位
     case PromittorType.DexterSextile:
     case PromittorType.DexterSquare:
     case PromittorType.DexterTrine:
     case PromittorType.DexterSemisextile:
+    case PromittorType.DexterNovile:
       return '#d33'; // 红 - 右相位
     case PromittorType.Opposition:
       return '#7b1fa2'; // 紫 - 对冲
@@ -179,9 +193,6 @@ function promittorAspectValue(type: PromittorType): number | null {
     case PromittorType.SinisterSextile:
     case PromittorType.DexterSextile:
       return 60;
-    case PromittorType.SinisterSemisextile:
-    case PromittorType.DexterSemisextile:
-      return 30;
     case PromittorType.SinisterSquare:
     case PromittorType.DexterSquare:
       return 90;
@@ -190,6 +201,13 @@ function promittorAspectValue(type: PromittorType): number | null {
       return 120;
     case PromittorType.Opposition:
       return 180;
+    // 次要相位
+    case PromittorType.SinisterSemisextile:
+    case PromittorType.DexterSemisextile:
+      return 30;
+    case PromittorType.SinisterNovile:
+    case PromittorType.DexterNovile:
+      return 36;
     default:
       return null;
   }
@@ -199,7 +217,8 @@ function isAspectFirst(type: PromittorType): boolean {
   return (
     type === PromittorType.SinisterSextile ||
     type === PromittorType.SinisterTrine ||
-    type === PromittorType.SinisterSemisextile
+    type === PromittorType.SinisterSemisextile ||
+    type === PromittorType.SinisterNovile
   );
 }
 // #endregion
@@ -467,7 +486,7 @@ function pushPromittorLabel(
 
   if (aspectValue !== null) {
     const aspectChar = config.aspectFontString(aspectValue);
-    const aspectFont = config.aspectFontFamily();
+    const aspectFont = config.aspectDisplayFontFamily(aspectValue);
 
     if (aspectFirst) {
       elements.push({

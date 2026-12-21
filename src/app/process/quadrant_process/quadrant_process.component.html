@@ -221,7 +221,7 @@
               <td>
                 @if (getPromittorAspect(item.promittor); as aspectInfo) {
                 @if (aspectInfo.isLeft) {
-                <span [style]="'font-family: ' + config.aspectFontFamily() + ';' ">
+                <span [style]="'font-family: ' + config.aspectDisplayFontFamily(aspectInfo.aspect) + ';' ">
                   {{ config.aspectFontString(aspectInfo.aspect) }}
                 </span>
                 }
@@ -246,7 +246,7 @@
                 }
                 @if (getPromittorAspect(item.promittor); as aspectInfo) {
                 @if (!aspectInfo.isLeft) {
-                <span [style]="'font-family: ' + config.aspectFontFamily() + ';' ">
+                <span [style]="'font-family: ' + config.aspectDisplayFontFamily(aspectInfo.aspect) + ';' ">
                   {{ config.aspectFontString(aspectInfo.aspect) }}
                 </span>
                 }
