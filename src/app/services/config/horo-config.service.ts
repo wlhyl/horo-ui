@@ -84,6 +84,9 @@ export class Horoconfig {
         return 'e';
       case 180:
         return 'w';
+      // 30度相（次要相位）
+      case 30:
+        return 'i';
       default:
         return '';
     }

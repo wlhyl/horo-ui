@@ -132,6 +132,18 @@ export function calculatePromittors(
       type: PromittorType.Opposition,
       longitude: degNorm(long + 180),
     });
+
+    // 30度相（次要相位）
+    result.push({
+      planet: planet.name,
+      type: PromittorType.SinisterSemisextile,
+      longitude: degNorm(long + 30),
+    });
+    result.push({
+      planet: planet.name,
+      type: PromittorType.DexterSemisextile,
+      longitude: degNorm(long - 30),
+    });
   }
 
   return result;
@@ -144,10 +156,12 @@ function getPromittorColor(type: PromittorType): string {
     case PromittorType.SinisterSextile:
     case PromittorType.SinisterSquare:
     case PromittorType.SinisterTrine:
+    case PromittorType.SinisterSemisextile:
       return '#1a73e8'; // 蓝 - 左相位
     case PromittorType.DexterSextile:
     case PromittorType.DexterSquare:
     case PromittorType.DexterTrine:
+    case PromittorType.DexterSemisextile:
       return '#d33'; // 红 - 右相位
     case PromittorType.Opposition:
       return '#7b1fa2'; // 紫 - 对冲
@@ -165,6 +179,9 @@ function promittorAspectValue(type: PromittorType): number | null {
     case PromittorType.SinisterSextile:
     case PromittorType.DexterSextile:
       return 60;
+    case PromittorType.SinisterSemisextile:
+    case PromittorType.DexterSemisextile:
+      return 30;
     case PromittorType.SinisterSquare:
     case PromittorType.DexterSquare:
       return 90;
@@ -181,7 +198,8 @@ function promittorAspectValue(type: PromittorType): number | null {
 function isAspectFirst(type: PromittorType): boolean {
   return (
     type === PromittorType.SinisterSextile ||
-    type === PromittorType.SinisterTrine
+    type === PromittorType.SinisterTrine ||
+    type === PromittorType.SinisterSemisextile
   );
 }
 // #endregion
@@ -443,7 +461,7 @@ function pushPromittorLabel(
     return;
   }
 
-  // 左相位（六合、三合）：先相位符号（内），再行星（外）
+  // 左相位（六合、三合、半六合）：先相位符号（内），再行星（外）
   // 其余（刑、冲、右相位、映点、反映点）：先行星（内），再符号（外）
   const aspectFirst = isAspectFirst(p.type);
 

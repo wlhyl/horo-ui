@@ -312,7 +312,10 @@ export type Promittor =
   | { contraantiscias: PlanetName }
   | { contraantisciasLat: PlanetName }
   | { cusp: number }
-  | { sign: number };
+  | { sign: number }
+  // 30度相（次要相位）
+  | { sinisterSemisextile: PlanetName }
+  | { dexterSemisextile: PlanetName };
 
 export type Significator =
   | { planet: PlanetName }
@@ -391,6 +394,9 @@ export enum PromittorType {
   ContraantisciasLat = 'contraantisciasLat',
   Cusp = 'cusp',
   Sign = 'sign',
+  // 30度相（次要相位）
+  SinisterSemisextile = 'sinisterSemisextile',
+  DexterSemisextile = 'dexterSemisextile',
 }
 
 export namespace PromittorType {
@@ -412,6 +418,8 @@ export namespace PromittorType {
     [PromittorType.ContraantisciasLat]: '反映点（纬度）',
     [PromittorType.Cusp]: '宫头',
     [PromittorType.Sign]: '星座',
+    [PromittorType.SinisterSemisextile]: '左半六合',
+    [PromittorType.DexterSemisextile]: '右半六合',
   };
 
   export function name(type: PromittorType): string {

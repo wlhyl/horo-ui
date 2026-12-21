@@ -41,6 +41,9 @@ export function getPromittorPlanet(promittor: Promittor): PlanetName | null {
   if ('antiscoinsLat' in promittor) return promittor.antiscoinsLat;
   if ('contraantiscias' in promittor) return promittor.contraantiscias;
   if ('contraantisciasLat' in promittor) return promittor.contraantisciasLat;
+  // 30度相（次要相位）
+  if ('sinisterSemisextile' in promittor) return promittor.sinisterSemisextile;
+  if ('dexterSemisextile' in promittor) return promittor.dexterSemisextile;
   return null;
 }
 
@@ -61,6 +64,9 @@ export function getPromittorAspect(
   if ('antiscoinsLat' in promittor) return { aspect: 0, isLeft: true };
   if ('contraantiscias' in promittor) return { aspect: 0, isLeft: true };
   if ('contraantisciasLat' in promittor) return { aspect: 0, isLeft: true };
+  // 30度相（次要相位）
+  if ('sinisterSemisextile' in promittor) return { aspect: 30, isLeft: true };
+  if ('dexterSemisextile' in promittor) return { aspect: 30, isLeft: false };
   return null;
 }
 

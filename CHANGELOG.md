@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- 主向推运适配 horo-api 新增的 30 度次要相位承诺星：`Promittor` 联合类型与 `PromittorType` 枚举新增 `sinisterSemisextile`（左半六合，顺弧 +30°）、`dexterSemisextile`（右半六合，逆弧 −30°），不带黄纬，位于承诺星枚举末尾；每日方向弧推运与太阳弧推运复用同一生成逻辑，自动包含该相位结果，相位类型筛选下拉自动包含对应选项
+- 相位符号渲染新增 30 度符号：`aspectFontString` 新增 30° → `i`（HamburgSymbols 字体），方向表与承诺星盘图均以半六合符号显示
+- 承诺星盘本地承诺星计算（`calculatePromittors`）同步生成左右半六合承诺星，按左相位蓝 / 右相位红着色
+
 ## [0.56.0] - 2026-12-22
 
 ### Added
