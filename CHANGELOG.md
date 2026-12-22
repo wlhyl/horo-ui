@@ -2,19 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.57.0] - 2026-12-23
 
 ### Added
 
-- 主向推运适配 horo-api 新增的 30 度次要相位承诺星：`Promittor` 联合类型与 `PromittorType` 枚举新增 `sinisterSemisextile`（左半六合，顺弧 +30°）、`dexterSemisextile`（右半六合，逆弧 −30°），不带黄纬，位于承诺星枚举末尾；每日方向弧推运与太阳弧推运复用同一生成逻辑，自动包含该相位结果，相位类型筛选下拉自动包含对应选项
-- 相位符号渲染新增 30 度符号：`aspectFontString` 新增 30° → `i`（HamburgSymbols 字体），方向表与承诺星盘图均以半六合符号显示
-- 承诺星盘本地承诺星计算（`calculatePromittors`）同步生成左右半六合承诺星，按左相位蓝 / 右相位红着色
-- 主向推运适配 horo-api 新增的 36 度次要相位承诺星：`Promittor` 联合类型与 `PromittorType` 枚举新增 `sinisterNovile`（左36度，顺弧 +36°）、`dexterNovile`（右36度，逆弧 −36°），不带黄纬，位于承诺星枚举末尾；相位类型筛选下拉自动包含对应选项
-- 36 度相直接以 `36°` 文本显示：`aspectFontString` 对 36° 返回 `36°`，新增 `aspectDisplayFontFamily` 使 36° 相不使用占星字体（HamburgSymbols）而使用文本字体（Verdana），方向表、小限表、象限推运表与承诺星盘图统一生效
-- 承诺星盘本地承诺星计算（`calculatePromittors`）同步生成左右 36 度承诺星，次要相位（30°、36°）配置置于各绘制配置末尾
-- 主向推运适配 horo-api 新增的 45/72/108/135/144 度次要相位承诺星：`Promittor` 联合类型与 `PromittorType` 枚举新增 `sinisterSemiSquare` / `dexterSemiSquare`（45°）、`sinisterQuintile` / `dexterQuintile`（72°）、`sinisterSesquiquintile` / `dexterSesquiquintile`（108°）、`sinisterSesquiquadrate` / `dexterSesquiquadrate`（135°）、`sinisterBiquintile` / `dexterBiquintile`（144°），不带黄纬，位于承诺星枚举末尾；相位类型筛选下拉自动包含对应选项
-- 新增相位的显示字符与字体：45° → `y`、135° → `u` 使用占星字体（HamburgSymbols）；72° → `Q`、144° → `bQ`、108° → `108°` 使用文本字体（Verdana），`aspectDisplayFontFamily` 扩展至 36/72/108/144 度相，方向表、小限表、象限推运表与承诺星盘图统一生效
-- 承诺星盘本地承诺星计算（`calculatePromittors`）同步生成左右 45/72/108/135/144 度承诺星，按左相位蓝 / 右相位红着色，次要相位配置置于各绘制配置末尾
+- 主向推运适配 horo-api 新增的次要相位承诺星：`Promittor` 联合类型与 `PromittorType` 枚举新增左右成对的 30/36/45/72/108/135/144 度相位——`sinisterSemisextile` / `dexterSemisextile`（30°，顺弧 +30°、逆弧 −30°）、`sinisterNovile` / `dexterNovile`（36°）、`sinisterSemiSquare` / `dexterSemiSquare`（45°）、`sinisterQuintile` / `dexterQuintile`（72°）、`sinisterSesquiquintile` / `dexterSesquiquintile`（108°）、`sinisterSesquiquadrate` / `dexterSesquiquadrate`（135°）、`sinisterBiquintile` / `dexterBiquintile`（144°），均不带黄纬，位于承诺星枚举末尾；每日方向弧推运与太阳弧推运复用同一生成逻辑，自动包含该相位结果，相位类型筛选下拉自动包含对应选项
+- 承诺星盘本地承诺星计算（`calculatePromittors`）同步生成上述左右次要相位承诺星，按左相位蓝 / 右相位红着色，次要相位（30°、36°、45°、72°、108°、135°、144°）配置置于各绘制配置末尾
+
+### Changed
+
+- 次要相位符号渲染：30° → `i`、45° → `y`、135° → `u` 使用占星字体（HamburgSymbols）；36° 直接以 `36°` 文本显示（新增 `aspectDisplayFontFamily`，不使用占星字体）；72° → `Q`、144° → `bQ`、108° → `108°` 使用文本字体（Verdana），`aspectDisplayFontFamily` 扩展至 36/72/108/144 度相，方向表、小限表、象限推运表与承诺星盘图统一生效
 
 ## [0.56.0] - 2026-12-22
 
