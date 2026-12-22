@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 【Unreleased】
+
+### Added
+
+- 主向推运方向表新增界的反向弧开关：弧方向选择「全部」或「反向弧」时显示「界」checkbox（正向弧不显示），默认不勾选即隐藏界的反向弧条目，勾选后显示；「全部」模式下仅隐藏弧 < 0 的界条目，正向弧界条目不受影响；重置筛选恢复默认隐藏
+
 ## [0.57.0] - 2026-12-23
 
 ### Added

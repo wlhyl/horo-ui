@@ -17,6 +17,7 @@ import {
   IonButton,
   IonButtons,
   IonContent,
+  IonCheckbox,
   IonHeader,
   IonInput,
   IonLabel,
@@ -88,7 +89,7 @@ import {
   templateUrl: './direction.component.html',
   styleUrls: ['./direction.component.scss'],
   standalone: true,
-  imports: [IonAlert, IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonInput, IonLabel, IonSelect, IonSelectOption, IonSpinner, IonTitle, IonToolbar, FormsModule, HoroCommonModule],
+  imports: [IonAlert, IonBackButton, IonButton, IonButtons, IonContent, IonCheckbox, IonHeader, IonInput, IonLabel, IonSelect, IonSelectOption, IonSpinner, IonTitle, IonToolbar, FormsModule, HoroCommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
@@ -175,6 +176,8 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
     this.emitTitleChange();
   }
   arcDirectionFilter: 'all' | 'direct' | 'converse' = 'direct';
+  // 是否显示界的反向弧条目（弧方向为全部或反向弧时生效，默认隐藏）
+  showConverseTerm = false;
   promittorTypeFilter: PromittorType[] = [];
   selectedPromittorPlanets: PlanetName[] = [];
   allSignificatorPlanets: PlanetName[] = ALL_SIGNIFICATORS;
@@ -598,9 +601,14 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
       const dateMatch = checkDateRangeUtil(item.date, this.startDate, this.endDate);
       const significatorMatch = checkSignificatorUtil(item.significator, this.selectedSignificatorPlanets, this.selectedSignificatorCusps);
       const arcMatch = this.checkArcDirection(item.arc);
+      // 弧方向为全部或反向弧时，可隐藏界的反向弧条目（弧 < 0）
+      const termMatch =
+        !this.showConverseTerm && this.arcDirectionFilter !== 'direct'
+          ? !(checkPromittorTypeUtil(item.promittor, [PromittorType.Term]) && item.arc < 0)
+          : true;
       const promittorMatch = checkPromittorTypeUtil(item.promittor, this.promittorTypeFilter);
       const promittorPlanetMatch = checkPromittorPlanetUtil(item.promittor, this.selectedPromittorPlanets);
-      return dateMatch && significatorMatch && arcMatch && promittorMatch && promittorPlanetMatch;
+      return dateMatch && significatorMatch && arcMatch && termMatch && promittorMatch && promittorPlanetMatch;
     });
   }
 
@@ -621,6 +629,7 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedSignificatorPlanets = [];
     this.selectedSignificatorCusps = [];
     this.arcDirectionFilter = 'direct';
+    this.showConverseTerm = false;
     this.promittorTypeFilter = [];
     this.selectedPromittorPlanets = [];
     this.setGeoFromHoroData();

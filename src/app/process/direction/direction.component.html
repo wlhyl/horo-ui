@@ -171,6 +171,13 @@
           </ion-select>
         </div>
 
+        @if (arcDirectionFilter !== 'direct') {
+        <div class="filter-group">
+          <label>界:</label>
+          <ion-checkbox [(ngModel)]="showConverseTerm" [disabled]="isLoading"></ion-checkbox>
+        </div>
+        }
+
         <div class="filter-group">
           <label>相位类型:</label>
           <ion-select multiple="true" [(ngModel)]="promittorTypeFilter" placeholder="全部" [disabled]="isLoading">
