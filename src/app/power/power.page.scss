@@ -26,6 +26,13 @@ tbody tr:nth-child(odd) {
   /* 奇数行的背景颜色 */
 }
 
+tbody tr:hover {
+  background-color: #c3d9f5;
+  /* 鼠标悬停行的背景颜色 */
+  outline: 2px solid #3880ff;
+  outline-offset: -2px;
+}
+
 .custom-segment {
   --background: #f8f8f8;
   --indicator-color: #3880ff;
