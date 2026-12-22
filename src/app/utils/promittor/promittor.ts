@@ -47,6 +47,25 @@ export function getPromittorPlanet(promittor: Promittor): PlanetName | null {
   // 36度相（次要相位）
   if ('sinisterNovile' in promittor) return promittor.sinisterNovile;
   if ('dexterNovile' in promittor) return promittor.dexterNovile;
+  // 45度相（次要相位）
+  if ('sinisterSemiSquare' in promittor) return promittor.sinisterSemiSquare;
+  if ('dexterSemiSquare' in promittor) return promittor.dexterSemiSquare;
+  // 72度相（次要相位）
+  if ('sinisterQuintile' in promittor) return promittor.sinisterQuintile;
+  if ('dexterQuintile' in promittor) return promittor.dexterQuintile;
+  // 108度相（次要相位）
+  if ('sinisterSesquiquintile' in promittor)
+    return promittor.sinisterSesquiquintile;
+  if ('dexterSesquiquintile' in promittor)
+    return promittor.dexterSesquiquintile;
+  // 135度相（次要相位）
+  if ('sinisterSesquiquadrate' in promittor)
+    return promittor.sinisterSesquiquadrate;
+  if ('dexterSesquiquadrate' in promittor)
+    return promittor.dexterSesquiquadrate;
+  // 144度相（次要相位）
+  if ('sinisterBiquintile' in promittor) return promittor.sinisterBiquintile;
+  if ('dexterBiquintile' in promittor) return promittor.dexterBiquintile;
   return null;
 }
 
@@ -73,6 +92,21 @@ export function getPromittorAspect(
   // 36度相（次要相位）
   if ('sinisterNovile' in promittor) return { aspect: 36, isLeft: true };
   if ('dexterNovile' in promittor) return { aspect: 36, isLeft: false };
+  // 45度相（次要相位）
+  if ('sinisterSemiSquare' in promittor) return { aspect: 45, isLeft: true };
+  if ('dexterSemiSquare' in promittor) return { aspect: 45, isLeft: false };
+  // 72度相（次要相位）
+  if ('sinisterQuintile' in promittor) return { aspect: 72, isLeft: true };
+  if ('dexterQuintile' in promittor) return { aspect: 72, isLeft: false };
+  // 108度相（次要相位）
+  if ('sinisterSesquiquintile' in promittor) return { aspect: 108, isLeft: true };
+  if ('dexterSesquiquintile' in promittor) return { aspect: 108, isLeft: false };
+  // 135度相（次要相位）
+  if ('sinisterSesquiquadrate' in promittor) return { aspect: 135, isLeft: true };
+  if ('dexterSesquiquadrate' in promittor) return { aspect: 135, isLeft: false };
+  // 144度相（次要相位）
+  if ('sinisterBiquintile' in promittor) return { aspect: 144, isLeft: true };
+  if ('dexterBiquintile' in promittor) return { aspect: 144, isLeft: false };
   return null;
 }
 

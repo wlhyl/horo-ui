@@ -90,6 +90,21 @@ export class Horoconfig {
       // 36度相（次要相位），相位字体无对应字形，直接以36°显示
       case 36:
         return '36°';
+      // 45度相（次要相位）
+      case 45:
+        return 'y';
+      // 72度相（次要相位），相位字体无对应字形，以普通字符Q显示
+      case 72:
+        return 'Q';
+      // 108度相（次要相位），相位字体无对应字形，直接以108°显示
+      case 108:
+        return '108°';
+      // 135度相（次要相位）
+      case 135:
+        return 'u';
+      // 144度相（次要相位），相位字体无对应字形，以普通字符bQ显示
+      case 144:
+        return 'bQ';
       default:
         return '';
     }
@@ -121,12 +136,12 @@ export class Horoconfig {
   }
 
   /**
-   * 相位显示字体，无对应字形的相位（如36度相）使用文本字体
+   * 相位显示字体，无对应字形的相位（36/72/108/144度相）使用文本字体
    * @param aspect 相位值
    * @returns 相位的显示字体
    */
   public aspectDisplayFontFamily(aspect: number): string {
-    if (aspect === 36) {
+    if ([36, 72, 108, 144].includes(aspect)) {
       return this.textFont;
     }
     return this.astrologyFont;

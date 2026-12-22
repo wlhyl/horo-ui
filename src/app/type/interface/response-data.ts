@@ -318,7 +318,22 @@ export type Promittor =
   | { dexterSemisextile: PlanetName }
   // 36度相（次要相位）
   | { sinisterNovile: PlanetName }
-  | { dexterNovile: PlanetName };
+  | { dexterNovile: PlanetName }
+  // 45度相（次要相位）
+  | { sinisterSemiSquare: PlanetName }
+  | { dexterSemiSquare: PlanetName }
+  // 72度相（次要相位）
+  | { sinisterQuintile: PlanetName }
+  | { dexterQuintile: PlanetName }
+  // 108度相（次要相位）
+  | { sinisterSesquiquintile: PlanetName }
+  | { dexterSesquiquintile: PlanetName }
+  // 135度相（次要相位）
+  | { sinisterSesquiquadrate: PlanetName }
+  | { dexterSesquiquadrate: PlanetName }
+  // 144度相（次要相位）
+  | { sinisterBiquintile: PlanetName }
+  | { dexterBiquintile: PlanetName };
 
 export type Significator =
   | { planet: PlanetName }
@@ -403,6 +418,21 @@ export enum PromittorType {
   // 36度相（次要相位）
   SinisterNovile = 'sinisterNovile',
   DexterNovile = 'dexterNovile',
+  // 45度相（次要相位）
+  SinisterSemiSquare = 'sinisterSemiSquare',
+  DexterSemiSquare = 'dexterSemiSquare',
+  // 72度相（次要相位）
+  SinisterQuintile = 'sinisterQuintile',
+  DexterQuintile = 'dexterQuintile',
+  // 108度相（次要相位）
+  SinisterSesquiquintile = 'sinisterSesquiquintile',
+  DexterSesquiquintile = 'dexterSesquiquintile',
+  // 135度相（次要相位）
+  SinisterSesquiquadrate = 'sinisterSesquiquadrate',
+  DexterSesquiquadrate = 'dexterSesquiquadrate',
+  // 144度相（次要相位）
+  SinisterBiquintile = 'sinisterBiquintile',
+  DexterBiquintile = 'dexterBiquintile',
 }
 
 export namespace PromittorType {
@@ -428,6 +458,16 @@ export namespace PromittorType {
     [PromittorType.DexterSemisextile]: '右半六合',
     [PromittorType.SinisterNovile]: '左36度',
     [PromittorType.DexterNovile]: '右36度',
+    [PromittorType.SinisterSemiSquare]: '左45度',
+    [PromittorType.DexterSemiSquare]: '右45度',
+    [PromittorType.SinisterQuintile]: '左72度',
+    [PromittorType.DexterQuintile]: '右72度',
+    [PromittorType.SinisterSesquiquintile]: '左108度',
+    [PromittorType.DexterSesquiquintile]: '右108度',
+    [PromittorType.SinisterSesquiquadrate]: '左135度',
+    [PromittorType.DexterSesquiquadrate]: '右135度',
+    [PromittorType.SinisterBiquintile]: '左144度',
+    [PromittorType.DexterBiquintile]: '右144度',
   };
 
   export function name(type: PromittorType): string {

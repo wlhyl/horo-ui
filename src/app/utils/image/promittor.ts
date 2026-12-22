@@ -156,6 +156,66 @@ export function calculatePromittors(
       type: PromittorType.DexterNovile,
       longitude: degNorm(long - 36),
     });
+
+    // 45度相（次要相位）
+    result.push({
+      planet: planet.name,
+      type: PromittorType.SinisterSemiSquare,
+      longitude: degNorm(long + 45),
+    });
+    result.push({
+      planet: planet.name,
+      type: PromittorType.DexterSemiSquare,
+      longitude: degNorm(long - 45),
+    });
+
+    // 72度相（次要相位）
+    result.push({
+      planet: planet.name,
+      type: PromittorType.SinisterQuintile,
+      longitude: degNorm(long + 72),
+    });
+    result.push({
+      planet: planet.name,
+      type: PromittorType.DexterQuintile,
+      longitude: degNorm(long - 72),
+    });
+
+    // 108度相（次要相位）
+    result.push({
+      planet: planet.name,
+      type: PromittorType.SinisterSesquiquintile,
+      longitude: degNorm(long + 108),
+    });
+    result.push({
+      planet: planet.name,
+      type: PromittorType.DexterSesquiquintile,
+      longitude: degNorm(long - 108),
+    });
+
+    // 135度相（次要相位）
+    result.push({
+      planet: planet.name,
+      type: PromittorType.SinisterSesquiquadrate,
+      longitude: degNorm(long + 135),
+    });
+    result.push({
+      planet: planet.name,
+      type: PromittorType.DexterSesquiquadrate,
+      longitude: degNorm(long - 135),
+    });
+
+    // 144度相（次要相位）
+    result.push({
+      planet: planet.name,
+      type: PromittorType.SinisterBiquintile,
+      longitude: degNorm(long + 144),
+    });
+    result.push({
+      planet: planet.name,
+      type: PromittorType.DexterBiquintile,
+      longitude: degNorm(long - 144),
+    });
   }
 
   return result;
@@ -170,12 +230,22 @@ function getPromittorColor(type: PromittorType): string {
     case PromittorType.SinisterTrine:
     case PromittorType.SinisterSemisextile:
     case PromittorType.SinisterNovile:
+    case PromittorType.SinisterSemiSquare:
+    case PromittorType.SinisterQuintile:
+    case PromittorType.SinisterSesquiquintile:
+    case PromittorType.SinisterSesquiquadrate:
+    case PromittorType.SinisterBiquintile:
       return '#1a73e8'; // 蓝 - 左相位
     case PromittorType.DexterSextile:
     case PromittorType.DexterSquare:
     case PromittorType.DexterTrine:
     case PromittorType.DexterSemisextile:
     case PromittorType.DexterNovile:
+    case PromittorType.DexterSemiSquare:
+    case PromittorType.DexterQuintile:
+    case PromittorType.DexterSesquiquintile:
+    case PromittorType.DexterSesquiquadrate:
+    case PromittorType.DexterBiquintile:
       return '#d33'; // 红 - 右相位
     case PromittorType.Opposition:
       return '#7b1fa2'; // 紫 - 对冲
@@ -208,6 +278,21 @@ function promittorAspectValue(type: PromittorType): number | null {
     case PromittorType.SinisterNovile:
     case PromittorType.DexterNovile:
       return 36;
+    case PromittorType.SinisterSemiSquare:
+    case PromittorType.DexterSemiSquare:
+      return 45;
+    case PromittorType.SinisterQuintile:
+    case PromittorType.DexterQuintile:
+      return 72;
+    case PromittorType.SinisterSesquiquintile:
+    case PromittorType.DexterSesquiquintile:
+      return 108;
+    case PromittorType.SinisterSesquiquadrate:
+    case PromittorType.DexterSesquiquadrate:
+      return 135;
+    case PromittorType.SinisterBiquintile:
+    case PromittorType.DexterBiquintile:
+      return 144;
     default:
       return null;
   }
@@ -218,7 +303,12 @@ function isAspectFirst(type: PromittorType): boolean {
     type === PromittorType.SinisterSextile ||
     type === PromittorType.SinisterTrine ||
     type === PromittorType.SinisterSemisextile ||
-    type === PromittorType.SinisterNovile
+    type === PromittorType.SinisterNovile ||
+    type === PromittorType.SinisterSemiSquare ||
+    type === PromittorType.SinisterQuintile ||
+    type === PromittorType.SinisterSesquiquintile ||
+    type === PromittorType.SinisterSesquiquadrate ||
+    type === PromittorType.SinisterBiquintile
   );
 }
 // #endregion
