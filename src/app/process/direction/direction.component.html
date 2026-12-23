@@ -173,8 +173,7 @@
 
         @if (arcDirectionFilter !== 'direct') {
         <div class="filter-group">
-          <label>界:</label>
-          <ion-checkbox [(ngModel)]="showConverseTerm" [disabled]="isLoading"></ion-checkbox>
+          <ion-checkbox [(ngModel)]="showConverseTerm" [disabled]="isLoading" label-placement="end">界反向弧</ion-checkbox>
         </div>
         }
 
