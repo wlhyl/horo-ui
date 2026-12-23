@@ -8,42 +8,76 @@
     <ion-toolbar>
       <ion-buttons slot="start">
         <ion-button (click)="modal.dismiss(null, 'cancel')">取消</ion-button>
+        <ion-button (click)="toggleInputMode()">{{ inputMode ? '选择' : '输入' }}</ion-button>
       </ion-buttons>
       <ion-buttons slot="end">
-        <ion-button (click)="modal.dismiss(currentValue, 'confirm')">确定</ion-button>
+        <ion-button (click)="modal.dismiss(confirm(), 'confirm')">确定</ion-button>
       </ion-buttons>
     </ion-toolbar>
-    <ion-picker>
-      <ion-picker-column [value]="currentValue.year" (ionChange)="onIonChangeYear($event)">
-        @for (v of years; track v) {
-          <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
-        }
-      </ion-picker-column>
-      <ion-picker-column [value]="currentValue.month" (ionChange)="onIonChangeMonth($event)">
-        @for (v of months; track v) {
-          <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
-        }
-      </ion-picker-column>
-      <ion-picker-column [value]="currentValue.day" (ionChange)="onIonChangeDay($event)">
-        @for (v of days; track v) {
-          <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
-        }
-      </ion-picker-column>
-      <ion-picker-column [value]="currentValue.hour" (ionChange)="onIonChangeHour($event)">
-        @for (v of hours; track v) {
-          <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
-        }
-      </ion-picker-column>
-      <ion-picker-column [value]="currentValue.minute" (ionChange)="onIonChangeMinute($event)">
-        @for (v of minutes; track v) {
-          <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
-        }
-      </ion-picker-column>
-      <ion-picker-column [value]="currentValue.second" (ionChange)="onIonChangeSecond($event)">
-        @for (v of seconds; track v) {
-          <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
-        }
-      </ion-picker-column>
-    </ion-picker>
+    @if (inputMode) {
+      <ion-grid class="manual-input-grid">
+        <ion-row>
+          <ion-col size="4">
+            <ion-label>年</ion-label>
+            <ion-input type="number" inputmode="numeric" [(ngModel)]="currentValue.year"></ion-input>
+          </ion-col>
+          <ion-col size="4">
+            <ion-label>月</ion-label>
+            <ion-input type="number" inputmode="numeric" [(ngModel)]="currentValue.month"></ion-input>
+          </ion-col>
+          <ion-col size="4">
+            <ion-label>日</ion-label>
+            <ion-input type="number" inputmode="numeric" [(ngModel)]="currentValue.day"></ion-input>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="4">
+            <ion-label>时</ion-label>
+            <ion-input type="number" inputmode="numeric" [(ngModel)]="currentValue.hour"></ion-input>
+          </ion-col>
+          <ion-col size="4">
+            <ion-label>分</ion-label>
+            <ion-input type="number" inputmode="numeric" [(ngModel)]="currentValue.minute"></ion-input>
+          </ion-col>
+          <ion-col size="4">
+            <ion-label>秒</ion-label>
+            <ion-input type="number" inputmode="numeric" [(ngModel)]="currentValue.second"></ion-input>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    } @else {
+      <ion-picker>
+        <ion-picker-column [value]="currentValue.year" (ionChange)="onIonChangeYear($event)">
+          @for (v of years; track v) {
+            <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
+          }
+        </ion-picker-column>
+        <ion-picker-column [value]="currentValue.month" (ionChange)="onIonChangeMonth($event)">
+          @for (v of months; track v) {
+            <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
+          }
+        </ion-picker-column>
+        <ion-picker-column [value]="currentValue.day" (ionChange)="onIonChangeDay($event)">
+          @for (v of days; track v) {
+            <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
+          }
+        </ion-picker-column>
+        <ion-picker-column [value]="currentValue.hour" (ionChange)="onIonChangeHour($event)">
+          @for (v of hours; track v) {
+            <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
+          }
+        </ion-picker-column>
+        <ion-picker-column [value]="currentValue.minute" (ionChange)="onIonChangeMinute($event)">
+          @for (v of minutes; track v) {
+            <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
+          }
+        </ion-picker-column>
+        <ion-picker-column [value]="currentValue.second" (ionChange)="onIonChangeSecond($event)">
+          @for (v of seconds; track v) {
+            <ion-picker-column-option [value]="v">{{ v }}</ion-picker-column-option>
+          }
+        </ion-picker-column>
+      </ion-picker>
+    }
   </ng-template>
 </ion-modal>

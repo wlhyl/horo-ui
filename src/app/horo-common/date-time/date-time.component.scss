@@ -17,3 +17,19 @@ ion-modal {
 ion-picker {
   margin-bottom: var(--ion-safe-area-bottom);
 }
+
+.manual-input-grid {
+  margin-bottom: var(--ion-safe-area-bottom);
+
+  ion-label {
+    display: block;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--ion-color-medium);
+  }
+
+  ion-input {
+    text-align: center;
+    border-bottom: 1px solid var(--ion-color-medium-shade);
+  }
+}

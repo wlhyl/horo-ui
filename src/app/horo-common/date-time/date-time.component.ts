@@ -67,6 +67,9 @@ export class DateTimeComponent implements OnInit, OnChanges {
 
   years = [...Array(300)].map((_, index) => 1900 + index);
 
+  // false: 滚轮选择（默认），true: 手动输入，可输入1900年以前的年份
+  inputMode = false;
+
   months = [...Array(12)].map((_, index) => 1 + index);
 
   get days() {
@@ -115,6 +118,7 @@ export class DateTimeComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['year']) {
       this.currentValue.year = changes['year'].currentValue;
+      this.ensureYearInPicker(this.currentValue.year);
     }
 
     if (changes['month']) {
@@ -136,6 +140,56 @@ export class DateTimeComponent implements OnInit, OnChanges {
     if (changes['second']) {
       this.currentValue.second = changes['second'].currentValue;
     }
+  }
+
+  // 在选择模式与手动输入模式之间切换
+  toggleInputMode() {
+    if (this.inputMode) {
+      // 从手动输入切回滚轮时，先收敛非法值并保证当前年份在滚轮范围内
+      this.clampCurrentValue();
+      this.ensureYearInPicker(this.currentValue.year);
+    }
+    this.inputMode = !this.inputMode;
+  }
+
+  // 确定按钮：手动输入模式下先把各字段收敛到合法范围再返回
+  confirm() {
+    if (this.inputMode) {
+      this.clampCurrentValue();
+    }
+    return this.currentValue;
+  }
+
+  // 保证 year 在滚轮的可选范围内：默认1900-2199，
+  // 超出该范围（如手动输入1900年以前）时以该年份为中心生成新的范围
+  private ensureYearInPicker(year: number): void {
+    const min = this.years[0];
+    const max = this.years[this.years.length - 1];
+    if (year >= min && year <= max) {
+      return;
+    }
+    const start = year >= 1900 && year <= 2199 ? 1900 : year - 150;
+    this.years = [...Array(300)].map((_, index) => start + index);
+  }
+
+  // 把手动输入的字段收敛到合法范围，非法输入回退为上次确认的值
+  private clampNumber(value: number, fallback: number, min: number, max: number): number {
+    const n = Math.floor(Number(value));
+    if (!Number.isFinite(n)) {
+      return fallback;
+    }
+    return Math.min(max, Math.max(min, n));
+  }
+
+  private clampCurrentValue(): void {
+    // 年份下限取100：Date 构造函数会把 0-99 解析为 1900-1999，需避开
+    this.currentValue.year = this.clampNumber(this.currentValue.year, this.year, 100, 9999);
+    this.currentValue.month = this.clampNumber(this.currentValue.month, this.month, 1, 12);
+    this.currentValue.hour = this.clampNumber(this.currentValue.hour, this.hour, 0, 23);
+    this.currentValue.minute = this.clampNumber(this.currentValue.minute, this.minute, 0, 59);
+    this.currentValue.second = this.clampNumber(this.currentValue.second, this.second, 0, 59);
+    const lastDay = new Date(this.currentValue.year, this.currentValue.month, 0).getDate();
+    this.currentValue.day = this.clampNumber(this.currentValue.day, this.day, 1, lastDay);
   }
 
   onIonChangeYear(event: CustomEvent) {
@@ -184,6 +238,8 @@ export class DateTimeComponent implements OnInit, OnChanges {
       this.currentValue.minute = this.minute;
       this.currentValue.second = this.second;
     }
+
+    this.ensureYearInPicker(this.year);
   }
 
   nowDate() {
