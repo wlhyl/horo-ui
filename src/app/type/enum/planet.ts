@@ -13,8 +13,8 @@ export enum PlanetName {
   Mars = 'Mars',
   Jupiter = 'Jupiter',
   Saturn = 'Saturn',
-  NorthNode = 'NorthNode',
-  SouthNode = 'SouthNode',
+  MeanNorthNode = 'MeanNorthNode',
+  MeanSouthNode = 'MeanSouthNode',
   PartOfFortune = 'PartOfFortune',
 }
 

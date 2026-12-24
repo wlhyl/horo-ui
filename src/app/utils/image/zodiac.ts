@@ -62,7 +62,7 @@ export function exaltation(z: Zodiac): PlanetName | null {
     case Zodiac.Taurus:
       return PlanetName.Moon;
     case Zodiac.Gemini:
-      return PlanetName.NorthNode;
+      return PlanetName.MeanNorthNode;
     case Zodiac.Cancer:
       return PlanetName.Jupiter;
     case Zodiac.Leo:
@@ -74,7 +74,7 @@ export function exaltation(z: Zodiac): PlanetName | null {
     case Zodiac.Scorpio:
       return null;
     case Zodiac.Sagittarius:
-      return PlanetName.SouthNode;
+      return PlanetName.MeanSouthNode;
     case Zodiac.Capricorn:
       return PlanetName.Mars;
     case Zodiac.Aquarius:

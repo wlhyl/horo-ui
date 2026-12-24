@@ -61,8 +61,8 @@ export const GATHERABLE_PLANETS: readonly PlanetName[] = [
   PlanetName.Mars,
   PlanetName.Jupiter,
   PlanetName.Saturn,
-  PlanetName.NorthNode,
-  PlanetName.SouthNode,
+  PlanetName.MeanNorthNode,
+  PlanetName.MeanSouthNode,
 ];
 
 const PLANET_FIXED_QUALITIES: Partial<Record<PlanetName, Quality[]>> = {
@@ -71,8 +71,8 @@ const PLANET_FIXED_QUALITIES: Partial<Record<PlanetName, Quality[]>> = {
   [PlanetName.Mars]: [Quality.Hot, Quality.Dry],
   [PlanetName.Venus]: [Quality.Hot, Quality.Wet],
   [PlanetName.Mercury]: [Quality.Hot, Quality.Wet],
-  [PlanetName.NorthNode]: [Quality.Hot, Quality.Wet],
-  [PlanetName.SouthNode]: [Quality.Hot, Quality.Dry, Quality.Cold],
+  [PlanetName.MeanNorthNode]: [Quality.Hot, Quality.Wet],
+  [PlanetName.MeanSouthNode]: [Quality.Hot, Quality.Dry, Quality.Cold],
 };
 
 function sunQualities(sunSign: Zodiac): Quality[] {

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.60.0] - 2026-12-25
+
+### Changed
+
+- 适配 horo-api 1.25.0 月交点更名：`PlanetName` 枚举成员 `NorthNode` / `SouthNode` 更名为 `MeanNorthNode` / `MeanSouthNode`（平均月交点），与后端序列化值保持一致；承诺星盘、行星力量、气质、阿拉伯点、主向推运、占星骰子、星座尊贵表及占星字体映射等全部引用点同步更新，UI 显示不受影响；本版本须与 horo-api 1.25.0 配套使用，对旧版后端不兼容
+- 平均月交点占星字体字符调整：北交点 `{` → `‹`，南交点 `}` → `Œ`，与 HamburgSymbols 字体中的实际字形对齐
+
 ## [0.59.0] - 2026-12-24
 
 ### Added

@@ -22,8 +22,8 @@ export const ALL_SIGNIFICATORS: PlanetName[] = [
   PlanetName.Mars,
   PlanetName.Jupiter,
   PlanetName.Saturn,
-  PlanetName.NorthNode,
-  PlanetName.SouthNode,
+  PlanetName.MeanNorthNode,
+  PlanetName.MeanSouthNode,
   PlanetName.PartOfFortune,
 ];
 
@@ -104,8 +104,8 @@ export function getSignificatorDisplayText(
   if (sig === PlanetName.Mars) return '♂';
   if (sig === PlanetName.Jupiter) return '♃';
   if (sig === PlanetName.Saturn) return '♄';
-  if (sig === PlanetName.NorthNode) return '☊';
-  if (sig === PlanetName.SouthNode) return '☋';
+  if (sig === PlanetName.MeanNorthNode) return '☊';
+  if (sig === PlanetName.MeanSouthNode) return '☋';
   if (sig === PlanetName.PartOfFortune) return '⊗';
   return config.planetFontString(sig);
 }

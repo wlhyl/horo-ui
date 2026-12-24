@@ -115,8 +115,8 @@ export class PromittorComponent
     PlanetName.Mars,
     PlanetName.Jupiter,
     PlanetName.Saturn,
-    PlanetName.NorthNode,
-    PlanetName.SouthNode,
+    PlanetName.MeanNorthNode,
+    PlanetName.MeanSouthNode,
     PlanetName.PartOfFortune,
   ];
 

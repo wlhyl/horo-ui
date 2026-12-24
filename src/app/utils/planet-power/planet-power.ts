@@ -395,8 +395,8 @@ function calculatePlanetAccidentalPower(
     if (a.aspect_value === 0) {
       if (PlanetName.isBenefic(other)) isConjunctBenefic = true;
       else if (PlanetName.isMalefic(other)) isConjunctMalefic = true;
-      else if (other === PlanetName.NorthNode) isConjunctNorthNode = true;
-      else if (other === PlanetName.SouthNode) isConjunctSouthNode = true;
+      else if (other === PlanetName.MeanNorthNode) isConjunctNorthNode = true;
+      else if (other === PlanetName.MeanSouthNode) isConjunctSouthNode = true;
     } else if (a.aspect_value === 120) {
       if (PlanetName.isBenefic(other)) isTrineBenefic = true;
     } else if (a.aspect_value === 60) {

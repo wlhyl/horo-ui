@@ -58,12 +58,12 @@ const FIXED_POINTS: PlanetName[] = [
   PlanetName.MC,
   PlanetName.DSC,
   PlanetName.IC,
-  PlanetName.NorthNode,
-  PlanetName.SouthNode,
+  PlanetName.MeanNorthNode,
+  PlanetName.MeanSouthNode,
   PlanetName.PartOfFortune,
 ];
 
-const NODES: PlanetName[] = [PlanetName.NorthNode, PlanetName.SouthNode];
+const NODES: PlanetName[] = [PlanetName.MeanNorthNode, PlanetName.MeanSouthNode];
 
 const ASCMC: PlanetName[] = [
   PlanetName.ASC,

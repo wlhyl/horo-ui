@@ -42,8 +42,8 @@ const DICE_PLANETS: readonly PlanetName[] = [
   PlanetName.Mars,
   PlanetName.Jupiter,
   PlanetName.Saturn,
-  PlanetName.NorthNode,
-  PlanetName.SouthNode,
+  PlanetName.MeanNorthNode,
+  PlanetName.MeanSouthNode,
 ];
 
 /** 行星中文名 */
@@ -55,8 +55,8 @@ const PLANET_TITLES: { [key in PlanetName]?: string } = {
   [PlanetName.Mars]: '火星',
   [PlanetName.Jupiter]: '木星',
   [PlanetName.Saturn]: '土星',
-  [PlanetName.NorthNode]: '北交点',
-  [PlanetName.SouthNode]: '南交点',
+  [PlanetName.MeanNorthNode]: '北交点',
+  [PlanetName.MeanSouthNode]: '南交点',
 };
 
 /** 七政四余骰子可用的十一曜 */
