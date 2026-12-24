@@ -3,6 +3,9 @@ import { HttpHeaders } from '@angular/common/http';
 
 import { PlanetName } from '../../type/enum/planet';
 import { Zodiac } from '../../type/enum/zodiac';
+import { NodeDisplayMode } from '../../type/enum/node-display-mode';
+import { Aspect } from '../../type/interface/response-data';
+import { HoroStorageService } from '../horostorage/horostorage.service';
 
 @Injectable({
   providedIn: 'root',
@@ -22,12 +25,57 @@ export class Horoconfig {
     PlanetName.Saturn,
     PlanetName.MeanNorthNode,
     PlanetName.MeanSouthNode,
+    PlanetName.TrueNorthNode,
+    PlanetName.TrueSouthNode,
     PlanetName.ASC,
     PlanetName.MC,
     PlanetName.DSC,
     PlanetName.IC,
     PlanetName.PartOfFortune,
   ];
+
+  constructor(public readonly storage: HoroStorageService) {}
+
+  /**
+   * 按月交点显示模式过滤行星列表（星盘绘制用）
+   * @param planets 行星名列表或含 name 字段的行星对象列表
+   * @returns 过滤后的列表
+   */
+  public filterByNodeDisplay<T extends PlanetName | { name: PlanetName }>(
+    planets: readonly T[]
+  ): T[] {
+    const mode = this.storage.nodeDisplayMode;
+    const isNodeVisible = (name: PlanetName): boolean => {
+      if (
+        name === PlanetName.MeanNorthNode ||
+        name === PlanetName.MeanSouthNode
+      ) {
+        return mode === NodeDisplayMode.Mean || mode === NodeDisplayMode.Both;
+      }
+      if (
+        name === PlanetName.TrueNorthNode ||
+        name === PlanetName.TrueSouthNode
+      ) {
+        return mode === NodeDisplayMode.True || mode === NodeDisplayMode.Both;
+      }
+      return true;
+    };
+    return planets.filter((p) =>
+      isNodeVisible(typeof p === 'string' ? (p as PlanetName) : p.name)
+    );
+  }
+
+  /**
+   * 按月交点显示模式过滤相位列表
+   * @param aspects 相位列表
+   * @returns 过滤后的相位列表
+   */
+  public filterAspectsByNodeDisplay(aspects: readonly Aspect[]): Aspect[] {
+    const visible = new Set(
+      this.filterByNodeDisplay(this.horoPlanets)
+    );
+    return aspects.filter((a) => visible.has(a.p0) && visible.has(a.p1));
+  }
 
   /**
    * 占星字体
@@ -54,6 +102,8 @@ export class Horoconfig {
       [PlanetName.Saturn, 'U'],
       [PlanetName.MeanNorthNode, '‹'],
       [PlanetName.MeanSouthNode, 'Œ'],
+      [PlanetName.TrueNorthNode, '{'],
+      [PlanetName.TrueSouthNode, '}'],
       [PlanetName.ASC, 'ASC'],
       [PlanetName.MC, 'MC'],
       [PlanetName.DSC, 'DSC'],
@@ -195,6 +245,4 @@ export class Horoconfig {
   public readonly httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
   };
-
-  constructor() {}
 }

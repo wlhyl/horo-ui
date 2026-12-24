@@ -14,6 +14,7 @@ import { calculateMutualReceptions } from '../reception/reception';
 import { DignityKind } from '../reception/reception';
 import { getPlanetHouse } from './house-placement';
 import { TermSystem } from 'src/app/type/enum/term-system';
+import { NodeDisplayMode } from 'src/app/type/enum/node-display-mode';
 
 export const DIGNITY_SCORES = {
   rulership: 5,
@@ -295,6 +296,7 @@ function isBetweenArcs(planetLong: number, a: number, b: number): boolean {
 function calculatePlanetAccidentalPower(
   planet: DeepReadonly<Planet>,
   horoscope: DeepReadonly<Horoscope | ReturnHoroscope>,
+  nodeDisplayMode: NodeDisplayMode,
 ): Result<PlanetAccidentalPower, string> {
   const isValidPlanet =
     TRADITIONAL_PLANETS.includes(planet.name) ||
@@ -387,6 +389,19 @@ function calculatePlanetAccidentalPower(
   let isOppositionMalefic = false;
   let isSquareMalefic = false;
 
+  // 交点合相仅统计当前交点显示模式下可见的交点
+  const visibleNodeNames: PlanetName[] =
+    nodeDisplayMode === NodeDisplayMode.Mean
+      ? [PlanetName.MeanNorthNode, PlanetName.MeanSouthNode]
+      : nodeDisplayMode === NodeDisplayMode.True
+        ? [PlanetName.TrueNorthNode, PlanetName.TrueSouthNode]
+        : [
+            PlanetName.MeanNorthNode,
+            PlanetName.MeanSouthNode,
+            PlanetName.TrueNorthNode,
+            PlanetName.TrueSouthNode,
+          ];
+
   for (const a of horoscope.aspects) {
     const other =
       a.p0 === planet.name ? a.p1 : a.p1 === planet.name ? a.p0 : null;
@@ -395,8 +410,17 @@ function calculatePlanetAccidentalPower(
     if (a.aspect_value === 0) {
       if (PlanetName.isBenefic(other)) isConjunctBenefic = true;
       else if (PlanetName.isMalefic(other)) isConjunctMalefic = true;
-      else if (other === PlanetName.MeanNorthNode) isConjunctNorthNode = true;
-      else if (other === PlanetName.MeanSouthNode) isConjunctSouthNode = true;
+      else if (
+        other === PlanetName.MeanNorthNode ||
+        other === PlanetName.TrueNorthNode
+      ) {
+        if (visibleNodeNames.includes(other)) isConjunctNorthNode = true;
+      } else if (
+        other === PlanetName.MeanSouthNode ||
+        other === PlanetName.TrueSouthNode
+      ) {
+        if (visibleNodeNames.includes(other)) isConjunctSouthNode = true;
+      }
     } else if (a.aspect_value === 120) {
       if (PlanetName.isBenefic(other)) isTrineBenefic = true;
     } else if (a.aspect_value === 60) {
@@ -496,6 +520,7 @@ export interface PlanetPower {
 export function calculateAllPlanetPowers(
   horoscope: DeepReadonly<Horoscope | ReturnHoroscope>,
   termSystem: TermSystem,
+  nodeDisplayMode: NodeDisplayMode,
 ): Result<PlanetPower[], string> {
   const dignityResult = calculateAllPlanetDignities(horoscope.planets, termSystem);
   if (!dignityResult.ok) {
@@ -550,7 +575,11 @@ export function calculateAllPlanetPowers(
       score: essentialScore,
     };
 
-    const accidentalResult = calculatePlanetAccidentalPower(d.planet, horoscope);
+    const accidentalResult = calculatePlanetAccidentalPower(
+      d.planet,
+      horoscope,
+      nodeDisplayMode,
+    );
     if (!accidentalResult.ok) return { ok: false, error: accidentalResult.error };
 
     powers.push({
@@ -565,6 +594,7 @@ export function calculateAllPlanetPowers(
   const poFAccidentalResult = calculatePlanetAccidentalPower(
     horoscope.part_of_fortune,
     horoscope,
+    nodeDisplayMode,
   );
   if (!poFAccidentalResult.ok) {
     return { ok: false, error: poFAccidentalResult.error };

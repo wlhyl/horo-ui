@@ -20,6 +20,7 @@ import { Horoscope, ReturnHoroscope } from 'src/app/type/interface/response-data
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
 import { HoroStorageService } from 'src/app/services/horostorage/horostorage.service';
 import { TermSystem } from 'src/app/type/enum/term-system';
+import { NodeDisplayMode } from 'src/app/type/enum/node-display-mode';
 import {
   degNorm,
   degreeToDMS,
@@ -75,6 +76,11 @@ export class DetailComponent {
   // 界系统跟随全局选择，由各使用方页面提供选择入口
   get termSystem(): TermSystem {
     return this.storage.termSystem;
+  }
+
+  // 交点显示模式跟随全局选择
+  get nodeDisplayMode(): NodeDisplayMode {
+    return this.storage.nodeDisplayMode;
   }
 
   // 计算所有 Lot（视力点、子女点），含相位、映点、反映点

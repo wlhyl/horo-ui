@@ -117,6 +117,8 @@ export class PromittorComponent
     PlanetName.Saturn,
     PlanetName.MeanNorthNode,
     PlanetName.MeanSouthNode,
+    PlanetName.TrueNorthNode,
+    PlanetName.TrueSouthNode,
     PlanetName.PartOfFortune,
   ];
 
@@ -252,14 +254,14 @@ export class PromittorComponent
     // 本命行星过滤：
     // - none: 显示全部
     // - planet/term: 隐藏全部（由承诺星合相替代，避免重复叠加与避让冲突）
-    const allPlanets = [
+    const allPlanets = this.config.filterByNodeDisplay([
       ...this.horoscoData.planets,
       this.horoscoData.asc,
       this.horoscoData.mc,
       this.horoscoData.dsc,
       this.horoscoData.ic,
       this.horoscoData.part_of_fortune,
-    ];
+    ]);
     const planetElements =
       this.selection.kind === 'none'
         ? calculatePlanetElements(

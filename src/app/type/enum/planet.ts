@@ -15,6 +15,8 @@ export enum PlanetName {
   Saturn = 'Saturn',
   MeanNorthNode = 'MeanNorthNode',
   MeanSouthNode = 'MeanSouthNode',
+  TrueNorthNode = 'TrueNorthNode',
+  TrueSouthNode = 'TrueSouthNode',
   PartOfFortune = 'PartOfFortune',
 }
 

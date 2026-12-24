@@ -24,6 +24,8 @@ export const ALL_SIGNIFICATORS: PlanetName[] = [
   PlanetName.Saturn,
   PlanetName.MeanNorthNode,
   PlanetName.MeanSouthNode,
+  PlanetName.TrueNorthNode,
+  PlanetName.TrueSouthNode,
   PlanetName.PartOfFortune,
 ];
 
@@ -93,21 +95,31 @@ export function getSignificatorDisplayText(
   sig: PlanetName,
   config: Horoconfig,
 ): string {
+  // 四轴为文本，其余天体统一使用占星字体字形，需配合 getSignificatorDisplayFontFamily 指定字体
   if (sig === PlanetName.MC) return 'MC';
   if (sig === PlanetName.ASC) return 'ASC';
   if (sig === PlanetName.DSC) return 'DSC';
   if (sig === PlanetName.IC) return 'IC';
-  if (sig === PlanetName.Sun) return '☉';
-  if (sig === PlanetName.Moon) return '☽';
-  if (sig === PlanetName.Mercury) return '☿';
-  if (sig === PlanetName.Venus) return '♀';
-  if (sig === PlanetName.Mars) return '♂';
-  if (sig === PlanetName.Jupiter) return '♃';
-  if (sig === PlanetName.Saturn) return '♄';
-  if (sig === PlanetName.MeanNorthNode) return '☊';
-  if (sig === PlanetName.MeanSouthNode) return '☋';
-  if (sig === PlanetName.PartOfFortune) return '⊗';
   return config.planetFontString(sig);
+}
+
+/**
+ * Significator 显示字体类（下拉选项按此绑定 class）
+ * 四轴为普通文本，其余天体（七行星、南北交点、福点）使用占星字体渲染字形。
+ * 下拉 overlay 富内容经 Ionic sanitizer 会剥离 style 属性，仅保留 class，
+ * 故通过全局样式 astro-font 指定字体
+ * @param sig 行星名
+ * @param config 配置服务
+ * @returns 需要指定字体时返回字体类名，否则返回 null（使用默认字体）
+ */
+export function getSignificatorDisplayFontClass(
+  sig: PlanetName,
+  config: Horoconfig,
+): string | null {
+  if (config.planetFontFamily(sig) === config.astrologyFont) {
+    return 'astro-font';
+  }
+  return null;
 }
 
 export function checkSignificator(

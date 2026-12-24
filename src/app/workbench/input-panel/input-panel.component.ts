@@ -26,6 +26,7 @@ import { DailyDirectionMethod } from 'src/app/process/enum/daily-direction-metho
 import { SecondaryProgressionMethod } from 'src/app/process/enum/secondary-progression-method';
 import { CustomLunarDayProfectionMethod } from 'src/app/process/enum/custom-lunar-day-profection-method';
 import { TermSystemSelectComponent } from 'src/app/horo-common/term-system-select/term-system-select.component';
+import { NodeDisplaySelectComponent } from 'src/app/horo-common/node-display-select/node-display-select.component';
 import { ChartType } from '../window-manager/window-state';
 import { isInChineseDST } from 'src/app/utils/dst/dst';
 
@@ -48,6 +49,7 @@ import { isInChineseDST } from 'src/app/utils/dst/dst';
     FormsModule,
     HoroCommonModule,
     TermSystemSelectComponent,
+    NodeDisplaySelectComponent,
   ],
 })
 export class InputPanelComponent {

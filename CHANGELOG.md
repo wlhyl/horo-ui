@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.61.0] - 2026-12-25
+
+### Added
+
+- 适配 horo-api 1.26.0 真月交点：`PlanetName` 枚举新增 `TrueNorthNode` / `TrueSouthNode`，真北交点占星字体符号为 `{`、真南交点为 `}`，与后端序列化值保持一致
+- 新增全局「交点显示」选项（平均交点 / 真交点 / 全部），localStorage 持久化，默认平均交点；选择框在本命/天象/衍生盘页面、推运输入面板与工作台输入面板与界系统并列展示。星盘绘制（本命、天象、衍生、比较盘、合成盘、日返月返、次限、小限、象限推运、承诺星盘）及相位格按模式过滤显示对应交点，方向推运表格始终显示两对交点
+- 行星力量的交点合相按交点显示模式仅统计可见交点对的合相
+- 方向推运与中世纪小限的 Significator / Promittor 筛选下拉中，行星与交点选项改用占星字体渲染字形（与星盘一致），需开启 Ionic `innerHTMLTemplatesEnabled` 配置
+
+### Changed
+
+- 工作台输入面板、本命盘与推运输入页面中含下拉框的表单行行高收紧（去除 ion-select 默认 44px 行高），各行间距视觉统一
+
 ## [0.60.0] - 2026-12-25
 
 ### Changed

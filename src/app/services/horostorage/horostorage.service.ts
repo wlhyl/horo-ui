@@ -7,6 +7,7 @@ import { DailyDirectionMethod } from 'src/app/process/enum/daily-direction-metho
 import { SecondaryProgressionMethod } from 'src/app/process/enum/secondary-progression-method';
 import { CustomLunarDayProfectionMethod } from 'src/app/process/enum/custom-lunar-day-profection-method';
 import { TermSystem } from 'src/app/type/enum/term-system';
+import { NodeDisplayMode } from 'src/app/type/enum/node-display-mode';
 import { DeepReadonly } from 'src/app/type/interface/deep-readonly';
 import {
   HoroRequest,
@@ -37,6 +38,7 @@ export class HoroStorageService {
   private _eventData!: HoroRequest;
   private _derivedPlanetName!: PlanetName;
   private _termSystem!: TermSystem;
+  private _nodeDisplayMode!: NodeDisplayMode;
   private _isNanLuoBeiJi!: boolean;
   private _historicalData!: HistoricalStorageData;
 
@@ -47,6 +49,7 @@ export class HoroStorageService {
     this._initEventData();
     this._initDerivedData();
     this._initTermSystem();
+    this._initNodeDisplayMode();
     this._initIsNanLuoBeiJi();
     this._initHistoricalData();
   }
@@ -105,6 +108,15 @@ export class HoroStorageService {
     localStorage.setItem('term_system', JSON.stringify(system));
   }
 
+  public get nodeDisplayMode(): NodeDisplayMode {
+    return this._nodeDisplayMode;
+  }
+
+  public set nodeDisplayMode(mode: NodeDisplayMode) {
+    this._nodeDisplayMode = mode;
+    localStorage.setItem('node_display_mode', JSON.stringify(mode));
+  }
+
   public get isNanLuoBeiJi(): boolean {
     return this._isNanLuoBeiJi;
   }
@@ -130,6 +142,7 @@ export class HoroStorageService {
     localStorage.removeItem('event_data');
     localStorage.removeItem('derived_planet_name');
     localStorage.removeItem('term_system');
+    localStorage.removeItem('node_display_mode');
     localStorage.removeItem('node_name_option');
     localStorage.removeItem('historical_data');
     this._initHoroData();
@@ -138,6 +151,7 @@ export class HoroStorageService {
     this._initEventData();
     this._initDerivedData();
     this._initTermSystem();
+    this._initNodeDisplayMode();
     this._initIsNanLuoBeiJi();
     this._initHistoricalData();
   }
@@ -300,6 +314,12 @@ export class HoroStorageService {
   private _getParsedItem<T>(key: string): T | null {
     const item = localStorage.getItem(key);
     return item ? (JSON.parse(item) as T) : null;
+  }
+
+  private _initNodeDisplayMode() {
+    this._nodeDisplayMode =
+      this._getParsedItem<NodeDisplayMode>('node_display_mode') ??
+      NodeDisplayMode.Mean;
   }
 
   private _initIsNanLuoBeiJi() {

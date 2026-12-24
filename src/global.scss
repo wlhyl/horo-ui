@@ -43,3 +43,9 @@ ion-title {
 .hamburg-select-popover ion-radio {
   font-family: HamburgSymbols, sans-serif;
 }
+
+// 下拉 alert overlay 的选项富内容经 Ionic sanitizer 会剥离 style 属性，
+// 仅保留 class，故通过该全局类为选项 span 指定占星字体。
+.astro-font {
+  font-family: HamburgSymbols, sans-serif;
+}

@@ -417,14 +417,14 @@ export class QuadrantProcessComponent
       },
     );
     const planetElements = calculatePlanetElements(
-      [
+      this.config.filterByNodeDisplay([
         ...this.horoscoData.planets,
         this.horoscoData.asc,
         this.horoscoData.mc,
         this.horoscoData.dsc,
         this.horoscoData.ic,
         this.horoscoData.part_of_fortune,
-      ],
+      ]),
       firstCuspLong,
       this.config,
       { cx, cy, r: r1 },

@@ -88,6 +88,7 @@ import {
   formatDate as formatDateUtil,
   formatArc as formatArcUtil,
   getSignificatorDisplayText as getSignificatorDisplayTextUtil,
+  getSignificatorDisplayFontClass as getSignificatorDisplayFontClassUtil,
   getSignificatorPlanet as getSignificatorPlanetUtil,
   getSignificatorCusp as getSignificatorCuspUtil,
   checkSignificator as checkSignificatorUtil,
@@ -721,6 +722,10 @@ export class MedievalProfectionComponent
 
   getSignificatorDisplayText(sig: PlanetName): string {
     return getSignificatorDisplayTextUtil(sig, this.config);
+  }
+
+  getSignificatorDisplayFontClass(sig: PlanetName): string | null {
+    return getSignificatorDisplayFontClassUtil(sig, this.config);
   }
 
   getSignificatorPlanet(sig: Significator): PlanetName | null {

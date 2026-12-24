@@ -26,7 +26,7 @@ import {authInterceptor} from "./interceptor/auth/auth.interceptor";
     IonRouterOutlet,
     AppRoutingModule], providers: [
     {provide: RouteReuseStrategy, useClass: IonicRouteStrategy},
-    provideIonicAngular(),
+    provideIonicAngular({ innerHTMLTemplatesEnabled: true }),
     provideAppInitializer(() => appInit(inject(Horoconfig), inject(ApiService))()),
     provideHttpClient(withInterceptors([authInterceptor])),
   ]

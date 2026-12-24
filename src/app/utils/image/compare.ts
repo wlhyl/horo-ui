@@ -464,14 +464,14 @@ export function drawAspect(
   config: Readonly<Horoconfig>,
   options: Readonly<{ width: number; height: number }>
 ): void {
-  const planets = config.horoPlanets;
+  const planets = config.filterByNodeDisplay(config.horoPlanets);
   const gridElements = calculateAspectGrid(
     planets,
     options.width,
     options.height
   );
   const textElements = calculateAspectText(
-    aspects,
+    config.filterAspectsByNodeDisplay(aspects),
     planets,
     config,
     options.width,
@@ -505,14 +505,14 @@ export function drawHorosco(
     r1: r1,
   });
 
-  const comparisonPlanets = [
+  const comparisonPlanets = config.filterByNodeDisplay([
     ...horosco.comparison_planets,
     horosco.comparison_asc,
     horosco.comparison_mc,
     horosco.comparison_dsc,
     horosco.comparison_ic,
     horosco.comparison_part_of_fortune,
-  ];
+  ]);
   const comparisonPlanetElements = calculatePlanets(
     comparisonPlanets,
     horosco.houses_cusps[0],
@@ -531,14 +531,14 @@ export function drawHorosco(
     stroke: 'black',
   };
 
-  const originalPlanets = [
+  const originalPlanets = config.filterByNodeDisplay([
     ...horosco.original_planets,
     horosco.original_asc,
     horosco.original_mc,
     horosco.original_dsc,
     horosco.original_ic,
     horosco.original_part_of_fortune,
-  ];
+  ]);
   const nativePlanetElements = calculatePlanets(
     originalPlanets,
     horosco.houses_cusps[0],

@@ -604,7 +604,7 @@ export function drawAspect(
   config: Readonly<Horoconfig>,
   options: Readonly<{ width: number; height: number }>,
 ): void {
-  const planets = config.horoPlanets;
+  const planets = config.filterByNodeDisplay(config.horoPlanets);
   const gridElements = calculateAspectGrid(
     planets,
     options.width,
@@ -646,14 +646,14 @@ export function drawHorosco(
     r1,
   });
   const planetElements = calculatePlanetElements(
-    [
+    config.filterByNodeDisplay([
       ...horosco.planets,
       horosco.asc,
       horosco.mc,
       horosco.dsc,
       horosco.ic,
       horosco.part_of_fortune,
-    ],
+    ]),
     horosco.cusps[0],
     config,
     { cx, cy, r: r1 },
@@ -693,14 +693,14 @@ export function drawReturnHorosco(
     r1,
   });
   const planetElements = calculatePlanetElements(
-    [
+    config.filterByNodeDisplay([
       ...horosco.planets,
       horosco.asc,
       horosco.mc,
       horosco.dsc,
       horosco.ic,
       horosco.part_of_fortune,
-    ],
+    ]),
     horosco.cusps[0],
     config,
     { cx, cy, r: r1 },

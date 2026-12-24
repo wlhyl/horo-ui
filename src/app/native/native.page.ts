@@ -25,6 +25,7 @@ import {
 } from '@ionic/angular';
 import { HoroCommonModule } from '../horo-common/horo-common.module';
 import { TermSystemSelectComponent } from '../horo-common/term-system-select/term-system-select.component';
+import { NodeDisplaySelectComponent } from '../horo-common/node-display-select/node-display-select.component';
 import { HoroStorageService } from '../services/horostorage/horostorage.service';
 import { Horoconfig } from '../services/config/horo-config.service';
 import { Title } from '@angular/platform-browser';
@@ -41,7 +42,7 @@ import { bookOutline } from 'ionicons/icons';
   styleUrls: ['./native.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInput, IonLabel, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, RouterLink, TermSystemSelectComponent],
+  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInput, IonLabel, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, RouterLink, TermSystemSelectComponent, NodeDisplaySelectComponent],
 })
 export class NativePage implements OnInit, ViewWillEnter {
   readonly houses: ReadonlyArray<string> = this.config.houses;

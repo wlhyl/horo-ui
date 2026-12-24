@@ -16,6 +16,8 @@ import { TermSystem } from 'src/app/type/enum/term-system';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [IonSelect, IonSelectOption, FormsModule],
+  // 与使用方页面约定一致：去掉 ion-select 默认 44px 行高
+  styles: ['ion-select { min-height: inherit; }'],
 })
 export class TermSystemSelectComponent {
   @Input() disabled = false;

@@ -27,6 +27,7 @@ import {
   PlanetPower,
 } from 'src/app/utils/planet-power/planet-power';
 import { TermSystem } from 'src/app/type/enum/term-system';
+import { NodeDisplayMode } from 'src/app/type/enum/node-display-mode';
 
 @Component({
   selector: 'app-planet-power',
@@ -39,6 +40,7 @@ import { TermSystem } from 'src/app/type/enum/term-system';
 export class PlanetPowerComponent implements OnInit, OnChanges {
   @Input() horoscopeData: Horoscope | ReturnHoroscope | null = null;
   @Input() termSystem: TermSystem = TermSystem.Ptolemy;
+  @Input() nodeDisplayMode: NodeDisplayMode = NodeDisplayMode.Mean;
 
   planetPowers: PlanetPower[] = [];
 
@@ -68,7 +70,12 @@ export class PlanetPowerComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.initialized && (changes['horoscopeData'] || changes['termSystem'])) {
+    if (
+      this.initialized &&
+      (changes['horoscopeData'] ||
+        changes['termSystem'] ||
+        changes['nodeDisplayMode'])
+    ) {
       this.refresh();
     }
   }
@@ -78,7 +85,11 @@ export class PlanetPowerComponent implements OnInit, OnChanges {
       this.planetPowers = [];
       return;
     }
-    const result = calculateAllPlanetPowers(this.horoscopeData, this.termSystem);
+    const result = calculateAllPlanetPowers(
+      this.horoscopeData,
+      this.termSystem,
+      this.nodeDisplayMode,
+    );
     if (!result.ok) {
       this.message = result.error;
       this.isAlertOpen = true;

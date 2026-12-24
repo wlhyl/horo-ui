@@ -77,6 +77,7 @@ import {
   addYears as addYearsUtil,
   getCurrentDateMinusYears as getCurrentDateMinusYearsUtil,
   getSignificatorDisplayText as getSignificatorDisplayTextUtil,
+  getSignificatorDisplayFontClass as getSignificatorDisplayFontClassUtil,
   getSignificatorPlanet as getSignificatorPlanetUtil,
   checkSignificator as checkSignificatorUtil,
   checkPromittorType as checkPromittorTypeUtil,
@@ -645,6 +646,10 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
 
   getSignificatorDisplayText(sig: PlanetName): string {
     return getSignificatorDisplayTextUtil(sig, this.config);
+  }
+
+  getSignificatorDisplayFontClass(sig: PlanetName): string | null {
+    return getSignificatorDisplayFontClassUtil(sig, this.config);
   }
 
   getSignificatorPlanet(sig: Significator): PlanetName | null {

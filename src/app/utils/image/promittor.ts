@@ -80,7 +80,9 @@ export function calculatePromittors(
     // 南北交点只算合相 + 映点，不算反映点与相位
     if (
       planet.name === PlanetName.MeanNorthNode ||
-      planet.name === PlanetName.MeanSouthNode
+      planet.name === PlanetName.MeanSouthNode ||
+      planet.name === PlanetName.TrueNorthNode ||
+      planet.name === PlanetName.TrueSouthNode
     ) {
       continue;
     }

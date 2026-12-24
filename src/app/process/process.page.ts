@@ -39,6 +39,7 @@ import { Title } from '@angular/platform-browser';
 import { HoroRequest, ProcessRequest } from '../type/interface/request-data';
 import { HoroCommonModule } from '../horo-common/horo-common.module';
 import { TermSystemSelectComponent } from '../horo-common/term-system-select/term-system-select.component';
+import { NodeDisplaySelectComponent } from '../horo-common/node-display-select/node-display-select.component';
 import { isInChineseDST } from '../utils/dst/dst';
 
 @Component({
@@ -47,7 +48,7 @@ import { isInChineseDST } from '../utils/dst/dst';
   styleUrls: ['./process.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonInput, IonLabel, IonModal, IonNote, IonPicker, IonPickerColumn, IonPickerColumnOption, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, TermSystemSelectComponent],
+  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonInput, IonLabel, IonModal, IonNote, IonPicker, IonPickerColumn, IonPickerColumnOption, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, TermSystemSelectComponent, NodeDisplaySelectComponent],
 })
 export class ProcessPage implements OnInit {
   readonly houses: Array<string> = this.config.houses;
