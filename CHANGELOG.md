@@ -2,11 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.61.2] - 2026-12-27
 
 ### Fixed
 
 - 修复主向推运与中世纪小限（方向弧）的 Significator / Promittor 下拉在选中并关闭后，选中文本只显示原始字母、未按占星字体显示的问题：选中文本渲染在 `ion-select` 的 shadow DOM 内，全局 `.astro-font` 无法穿透，改为通过 `::part(text)` 指定 HamburgSymbols 字体，四轴文本（ASC/DSC/IC/MC）仍保持文本字体
+
+### Changed
+
+- 收紧主向推运与中世纪小限 Significator / Promittor 选中文本中行星与四轴字形之间的间距：`--select-text-gap` 由 Ionic 默认 12px 调整为 0.15em
 
 ## [0.61.1] - 2026-12-26
 

@@ -56,8 +56,13 @@ ion-title {
   unicode-range: U+0041, U+0043, U+0044, U+0049, U+004D, U+0053; // A C D I M S
 }
 
-ion-select.planet-select::part(text) {
-  font-family: SelectTextFallback, HamburgSymbols, sans-serif;
+ion-select.planet-select {
+  // 选中文本各元素间的间距（shadow DOM 内 --select-text-gap 默认 12px，字形间显得过宽）
+  --select-text-gap: 0.15em;
+
+  &::part(text) {
+    font-family: SelectTextFallback, HamburgSymbols, sans-serif;
+  }
 }
 
 .astro-font {
