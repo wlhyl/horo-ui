@@ -46,6 +46,20 @@ ion-title {
 
 // 下拉 alert overlay 的选项富内容经 Ionic sanitizer 会剥离 style 属性，
 // 仅保留 class，故通过该全局类为选项 span 指定占星字体。
+// ion-select 选中后的文本渲染在组件 shadow DOM 内，全局 .astro-font 无法穿透，
+// 只能通过 ::part(text) 为整段选中文本指定字体（planet-select 见 direction / medieval_profection）。
+// 占星字形(Q/W/E 等)来自 HamburgSymbols；该字体也含普通拉丁字母，
+// 为让四轴文本(ASC/DSC/IC/MC)仍显示为文本字体，用 unicode-range 限定这些字母优先走文本字体。
+@font-face {
+  font-family: SelectTextFallback;
+  src: local('Verdana');
+  unicode-range: U+0041, U+0043, U+0044, U+0049, U+004D, U+0053; // A C D I M S
+}
+
+ion-select.planet-select::part(text) {
+  font-family: SelectTextFallback, HamburgSymbols, sans-serif;
+}
+
 .astro-font {
   font-family: HamburgSymbols, sans-serif;
 }

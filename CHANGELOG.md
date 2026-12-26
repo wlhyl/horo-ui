@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- 修复主向推运与中世纪小限（方向弧）的 Significator / Promittor 下拉在选中并关闭后，选中文本只显示原始字母、未按占星字体显示的问题：选中文本渲染在 `ion-select` 的 shadow DOM 内，全局 `.astro-font` 无法穿透，改为通过 `::part(text)` 指定 HamburgSymbols 字体，四轴文本（ASC/DSC/IC/MC）仍保持文本字体
+
 ## [0.61.1] - 2026-12-26
 
 ### Fixed

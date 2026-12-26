@@ -279,7 +279,7 @@
         <div class="filter-row">
           <div class="filter-group">
             <label>Significator:</label>
-            <ion-select multiple="true" [(ngModel)]="selectedSignificatorPlanets" placeholder="全部" [disabled]="isLoading"
+            <ion-select class="planet-select" multiple="true" [(ngModel)]="selectedSignificatorPlanets" placeholder="全部" [disabled]="isLoading"
               interface="alert" [interfaceOptions]="{ cssClass: 'planet-select-alert' }">
               @for (sig of allSignificatorPlanets; track sig) {
               <ion-select-option [value]="sig"><span [class]="getSignificatorDisplayFontClass(sig)">{{ getSignificatorDisplayText(sig) }}</span></ion-select-option>
@@ -308,7 +308,7 @@
 
           <div class="filter-group">
             <label>Promittor:</label>
-            <ion-select multiple="true" [(ngModel)]="selectedPromittorPlanets" placeholder="全部" [disabled]="isLoading"
+            <ion-select class="planet-select" multiple="true" [(ngModel)]="selectedPromittorPlanets" placeholder="全部" [disabled]="isLoading"
               interface="alert" [interfaceOptions]="{ cssClass: 'planet-select-alert' }">
               @for (sig of allSignificatorPlanets; track sig) {
               <ion-select-option [value]="sig"><span [class]="getSignificatorDisplayFontClass(sig)">{{ getSignificatorDisplayText(sig) }}</span></ion-select-option>
