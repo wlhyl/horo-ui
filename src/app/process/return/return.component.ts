@@ -12,6 +12,7 @@ import {
 } from 'src/app/type/interface/request-data';
 import { Subject, Observable, of } from 'rxjs';
 import { debounceTime, switchMap, finalize, map, takeUntil } from 'rxjs/operators';
+import { getApiErrorMessage } from 'src/app/utils/api-error/api-error';
 import { drawAspect, drawReturnHorosco } from 'src/app/utils/image/horo';
 import {
   IonAlert,
@@ -262,9 +263,8 @@ export class ReturnComponent implements OnInit, OnChanges, OnDestroy, AfterViewI
           this.cdr.markForCheck();
           this.draw(this.returnHoroscopeData);
         },
-        error: (error: any) => {
-          const message = error.message + ' ' + (error.error?.message || '');
-          this.message = message;
+        error: (error) => {
+          this.message = getApiErrorMessage(error);
           this.isAlertOpen = true;
           this.cdr.markForCheck();
         },

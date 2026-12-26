@@ -29,6 +29,7 @@ import { FormsModule } from '@angular/forms';
 import { Title } from '@angular/platform-browser';
 import * as fabric from 'fabric';
 import { Subject, debounceTime, finalize, takeUntil } from 'rxjs';
+import { getApiErrorMessage } from 'src/app/utils/api-error/api-error';
 import { ApiService } from 'src/app/services/api/api.service';
 import { HoroStorageService } from 'src/app/services/horostorage/horostorage.service';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
@@ -204,8 +205,7 @@ export class SecondaryProgressionComponent
           this.draw(data);
         },
         error: (error) => {
-          this.message =
-            error.error?.message || error.message || '获取次限推运失败';
+          this.message = getApiErrorMessage(error);
           this.isAlertOpen = true;
           this.cdr.markForCheck();
         },

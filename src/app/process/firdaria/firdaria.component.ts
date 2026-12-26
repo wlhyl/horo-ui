@@ -16,6 +16,7 @@ import { HoroStorageService } from 'src/app/services/horostorage/horostorage.ser
 import { FirdariaRequest, HoroRequest } from 'src/app/type/interface/request-data';
 import { FirdariaPeriod } from 'src/app/type/interface/response-data';
 import { DeepReadonly } from 'src/app/type/interface/deep-readonly';
+import { getApiErrorMessage } from 'src/app/utils/api-error/api-error';
 
 @Component({
   selector: 'app-firdaria',
@@ -87,8 +88,7 @@ export class FirdariaComponent implements OnInit, OnChanges {
         this.cdr.markForCheck();
       },
       error: (error) => {
-        const message = error.message + ' ' + error.error.message;
-        this.message = message;
+        this.message = getApiErrorMessage(error);
         this.isAlertOpen = true;
         this.cdr.markForCheck();
       },

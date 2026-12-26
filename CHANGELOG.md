@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.61.1] - 2026-12-26
+
+### Fixed
+
+- 修复古代星盘绘制报错：horo-api 1.25.0 月交点更名后，档案库仍输出旧命名 `NorthNode` / `SouthNode`，发给 `/api/horo/historical` 时因未知枚举值被拒绝（400 Payload error）；绘制历史星盘构建请求时将档案月交点映射为平均交点（`NorthNode` → `MeanNorthNode`、`SouthNode` → `MeanSouthNode`）
+
+### Changed
+
+- API 请求错误提示统一使用 `getApiErrorMessage`：本命星盘 image 组件的星盘获取，以及小限推运、法达、象限推运（含黄道经度推运与本命盘获取）、次限推运、日返/月返、太阳弧比较共 9 处原手工拼接 `error.message` / `error.error.message` 的错误处理统一替换，网络不可达、响应体异常等场景提示更友好且不再有 `error.error` 为 undefined 时崩溃的隐患
+
 ## [0.61.0] - 2026-12-25
 
 ### Added

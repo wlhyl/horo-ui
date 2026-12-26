@@ -59,6 +59,7 @@ import {
   takeUntil,
   tap,
 } from 'rxjs';
+import { getApiErrorMessage } from 'src/app/utils/api-error/api-error';
 import { drawAspect, drawHorosco } from 'src/app/utils/image/compare';
 import { degreeToDMS } from 'src/app/utils/horo-math/horo-math';
 import { formatArc } from 'src/app/utils/direction-utils/direction-utils';
@@ -308,10 +309,8 @@ export class CompareComponent
           this.cdr.markForCheck();
           this.draw(this.horoscopeComparisonData!);
         },
-        error: (error: any) => {
-          const errorMessage =
-            error.error?.message || error.message || '未知错误';
-          this.message = `获取星盘数据失败: ${errorMessage}`;
+        error: (error) => {
+          this.message = getApiErrorMessage(error);
           this.isAlertOpen = true;
           this.cdr.markForCheck();
         },

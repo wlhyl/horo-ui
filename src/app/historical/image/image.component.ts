@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, ChangeDetectionStrategy, signal } from '@angular/core';
 import { Horoscope, HistoricalHoroResponse } from 'src/app/type/interface/response-data';
+import { PlanetName } from 'src/app/type/enum/planet';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
 import { HoroStorageService, HistoricalStorageData } from 'src/app/services/horostorage/horostorage.service';
 import { DeepReadonly } from 'src/app/type/interface/deep-readonly';
@@ -82,8 +83,17 @@ export class ImageComponent implements AfterViewInit, OnDestroy {
     this.loading.set(true);
     this.canvasCache = undefined;
 
+    // 档案库月交点为旧命名（NorthNode/SouthNode），映射为平均交点
     const request: HistoricalHoroRequest = {
-      planet_positions: [...data.planet_positions],
+      planet_positions: [...data.planet_positions].map((pp) => ({
+        ...pp,
+        planet_name:
+          (pp.planet_name as string) === 'NorthNode'
+            ? PlanetName.MeanNorthNode
+            : (pp.planet_name as string) === 'SouthNode'
+              ? PlanetName.MeanSouthNode
+              : pp.planet_name,
+      })),
       house_cusps: [...data.house_cusps],
     };
 

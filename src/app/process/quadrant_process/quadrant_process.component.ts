@@ -66,6 +66,7 @@ import {
 } from 'src/app/utils/promittor/promittor';
 import { PlanetName } from 'src/app/type/enum/planet';
 import { debounceTime, finalize, Subject, takeUntil } from 'rxjs';
+import { getApiErrorMessage } from 'src/app/utils/api-error/api-error';
 import { EW, NS } from 'src/app/horo-common/geo/enum';
 import { StaticCanvas } from 'fabric';
 import {
@@ -334,8 +335,7 @@ export class QuadrantProcessComponent
           this.cdr.markForCheck();
         },
         error: (error) => {
-          const msg = error.message + ' ' + error.error.message;
-          this.message = msg;
+          this.message = getApiErrorMessage(error);
           this.isAlertOpen = true;
           this.cdr.markForCheck();
         },
@@ -361,8 +361,7 @@ export class QuadrantProcessComponent
         this.cdr.markForCheck();
       },
       error: (error) => {
-        const msg = error.message + ' ' + error.error.message;
-        this.message = msg;
+        this.message = getApiErrorMessage(error);
         this.isAlertOpen = true;
         this.cdr.markForCheck();
       },
@@ -384,8 +383,7 @@ export class QuadrantProcessComponent
         this.cdr.markForCheck();
       },
       error: (error) => {
-        const msg = error.message + ' ' + error.error.message;
-        this.message = msg;
+        this.message = getApiErrorMessage(error);
         this.isAlertOpen = true;
         this.cdr.markForCheck();
       },

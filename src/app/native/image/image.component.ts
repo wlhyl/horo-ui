@@ -296,12 +296,7 @@ export class ImageComponent
           this.draw();
         },
         error: (error) => {
-          // 修复错误：Cannot read properties of undefined (reading 'message')
-          // 当error.error为undefined时，避免访问其message属性
-          this.message =
-            (error.message || '未知错误') +
-            ' ' +
-            (error.error?.message || error.error || '未知错误详情');
+          this.message = getApiErrorMessage(error);
           this.isAlertOpen = true;
           this.cdr.markForCheck();
         },
