@@ -12,6 +12,7 @@ import { ReturnComponent } from './return/return.component';
 import { CompareComponent } from './compare/compare.component';
 import { FirdariaComponent } from './firdaria/firdaria.component';
 import { DirectionComponent } from './direction/direction.component';
+import { ProgressedPositionComponent } from './progressed_position/progressed_position.component';
 import { QuadrantProcessComponent } from './quadrant_process/quadrant_process.component';
 import { SecondaryProgressionComponent } from './secondary-progression/secondary-progression.component';
 
@@ -61,6 +62,10 @@ export const routes: Routes = [
     path: ProcessName.path(ProcessName.SolarArc),
     component: DirectionComponent,
     data: { mode: DirectionMode.SolarArc },
+  },
+  {
+    path: ProcessName.path(ProcessName.ProgressedPosition),
+    component: ProgressedPositionComponent,
   },
   {
     path: ProcessName.path(ProcessName.SolarArcComparNative),

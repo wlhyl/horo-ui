@@ -8,6 +8,7 @@ import {
   HoroscopeComparisonRequest,
   FirdariaRequest,
   DirectionRequest,
+  DirectionProgressedPositionRequest,
   SolarArcRequest,
   SolarArcComparisonRequest,
   DailyDirectionRequest,
@@ -29,6 +30,7 @@ import {
   Profection,
   ReturnHoroscope,
   Direction,
+  DirectionProgressedPosition,
   QuadrantProcess,
   MedievalProfection,
   HistoricalHoroResponse,
@@ -166,6 +168,18 @@ export class ApiService {
   public direction(data: DirectionRequest): Observable<Array<Direction>> {
     return this.http.post<Array<Direction>>(
       `${this.url}/process/directions`,
+      data,
+    );
+  }
+
+  /**
+   * Regiomontanus 黄道向运推进位置
+   */
+  public directionProgressedPosition(
+    data: DirectionProgressedPositionRequest,
+  ): Observable<Array<DirectionProgressedPosition>> {
+    return this.http.post<Array<DirectionProgressedPosition>>(
+      `${this.url}/process/directions/progressed_position`,
       data,
     );
   }

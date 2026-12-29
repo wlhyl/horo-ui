@@ -214,7 +214,7 @@
     </ion-row>
     }
 
-    @if (processData.process_name===processNameEnum.Direction) {
+    @if (processData.process_name===processNameEnum.Direction || processData.process_name===processNameEnum.ProgressedPosition) {
     <ion-row>
       <ion-col size="5" class="ion-text-right">
         <ion-label>主限算法：</ion-label>

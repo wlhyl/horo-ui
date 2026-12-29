@@ -347,6 +347,34 @@ export interface Direction {
 }
 
 /**
+ * 单个象征星某个方向（正向/反向）的推进位置
+ */
+export interface ProgressedPosition {
+  // 推进位置赤经
+  ra: number;
+  // 推进位置赤纬（等于本命赤纬，沿周日圈推进）
+  dec: number;
+  // 推进位置黄道经度
+  long: number;
+  // 推进位置黄纬
+  lat: number;
+}
+
+/**
+ * 单个象征星的主向推进位置
+ */
+export interface DirectionProgressedPosition {
+  // 象征星
+  name: PlanetName;
+  // 方向弧 = 已完成回归年数 N + 当年太阳黄经进度 f（度，1度=1年）
+  arc: number;
+  // 正向推进位置（w_p = w + arc）
+  forward: ProgressedPosition;
+  // 反向推进位置（w_p = w - arc）
+  backward: ProgressedPosition;
+}
+
+/**
  * 象限推运返回数据
  */
 export interface QuadrantProcess {

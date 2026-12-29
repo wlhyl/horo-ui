@@ -1,0 +1,188 @@
+@if (!embedded) {
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{title}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+}
+
+<ion-alert [isOpen]="isAlertOpen()" header="Alert" subHeader="错误！" [message]="message()" [buttons]="alertButtons"
+  (didDismiss)="isAlertOpen.set(false)"></ion-alert>
+
+@if (initialized) {
+<ion-content [fullscreen]="true">
+  @if (!embedded) {
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">{{title}}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  }
+
+  <div class="table-container">
+    <ul>
+      <li>仅黄道向运 + 1度=1年 + Regiomontanus 宫位组合已实现，其余算法/换算/宫位选择会提示未实现错误</li>
+      <li>每颗象征星显示正向与反向两组推进位置</li>
+      <li>推进位置赤纬等于象征星本命赤纬（沿周日圈推进）</li>
+    </ul>
+
+    <div class="filter-container">
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>出生时间:</label>
+          <horo-date-time [disabled]="isLoading()" [(year)]="nativeDate.year" [(month)]="nativeDate.month"
+            [(day)]="nativeDate.day" [(hour)]="nativeDate.hour" [(minute)]="nativeDate.minute"
+            [(second)]="nativeDate.second"></horo-date-time>
+        </div>
+
+        <div class="filter-group">
+          <label>推运时间:</label>
+          <horo-date-time [disabled]="isLoading()" [(year)]="processDate.year" [(month)]="processDate.month"
+            [(day)]="processDate.day" [(hour)]="processDate.hour" [(minute)]="processDate.minute"
+            [(second)]="processDate.second"></horo-date-time>
+        </div>
+
+        <div class="filter-group">
+          <label>算法:</label>
+          <ion-select [(ngModel)]="directionMethod" [disabled]="isLoading()">
+            @for (option of directionMethodOptions; track option.value) {
+            <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+            }
+          </ion-select>
+        </div>
+
+        <div class="filter-group">
+          <label>换算:</label>
+          <ion-select [(ngModel)]="arcToDateMethod" [disabled]="isLoading()">
+            @for (option of arcToDateMethodOptions; track option.value) {
+            <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+            }
+          </ion-select>
+        </div>
+
+        <div class="filter-group">
+          <label>宫位:</label>
+          <ion-select [(ngModel)]="house" [disabled]="isLoading()">
+            @for (h of config.houses; track h) {
+            <ion-select-option [value]="h">{{ h }}</ion-select-option>
+            }
+          </ion-select>
+        </div>
+
+        <ion-button size="small" fill="clear" (click)="showGeoInput = !showGeoInput">
+          {{ showGeoInput ? '隐藏经纬度' : '显示经纬度' }}
+        </ion-button>
+
+        <ion-button size="small" (click)="updateData()" [disabled]="isLoading()">
+          @if (isLoading()) {
+          <ion-spinner name="crescent"></ion-spinner>
+          }
+          更新
+        </ion-button>
+      </div>
+
+      @if (showGeoInput) {
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>经度:</label>
+          <ion-input type="number" min="0" max="180" [(ngModel)]="geoLongD" [disabled]="isLoading()"></ion-input>
+          <ion-select [(ngModel)]="geoEW" [disabled]="isLoading()">
+            <ion-select-option [value]="EW.E">E</ion-select-option>
+            <ion-select-option [value]="EW.W">W</ion-select-option>
+          </ion-select>
+          <ion-input type="number" min="0" max="59" [(ngModel)]="geoLongM" [disabled]="isLoading()"></ion-input>
+          <span>′</span>
+          <ion-input type="number" min="0" max="59" [(ngModel)]="geoLongS" [disabled]="isLoading()"></ion-input>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>纬度:</label>
+          <ion-input type="number" min="0" max="90" [(ngModel)]="geoLatD" [disabled]="isLoading()"></ion-input>
+          <ion-select [(ngModel)]="geoNS" [disabled]="isLoading()">
+            <ion-select-option [value]="NS.N">N</ion-select-option>
+            <ion-select-option [value]="NS.S">S</ion-select-option>
+          </ion-select>
+          <ion-input type="number" min="0" max="59" [(ngModel)]="geoLatM" [disabled]="isLoading()"></ion-input>
+          <span>′</span>
+          <ion-input type="number" min="0" max="59" [(ngModel)]="geoLatS" [disabled]="isLoading()"></ion-input>
+        </div>
+      </div>
+      }
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <label>Significator:</label>
+          <ion-select class="planet-select" multiple="true" [(ngModel)]="selectedSignificators" placeholder="全部" [disabled]="isLoading()"
+            interface="alert" [interfaceOptions]="{ cssClass: 'planet-select-alert' }">
+            @for (sig of significatorOptions; track sig) {
+            <ion-select-option [value]="sig"><span [class]="getSignificatorDisplayFontClass(sig)">{{ getSignificatorDisplayText(sig) }}</span></ion-select-option>
+            }
+          </ion-select>
+        </div>
+
+        <ion-button size="small" (click)="resetFilters()" [disabled]="isLoading()">
+          @if (isLoading()) {
+          <ion-spinner name="crescent"></ion-spinner>
+          }
+          重置
+        </ion-button>
+      </div>
+    </div>
+
+    <h2 class="center-title">{{ title }}表</h2>
+    <div class="table-wrapper" [class.loading]="isLoading()">
+      @if (isLoading()) {
+      <div class="loading-overlay">
+        <ion-spinner name="crescent"></ion-spinner>
+        <span>数据加载中...</span>
+      </div>
+      }
+      <table class="direction-table ion-text-center">
+        <thead>
+          <tr>
+            <th>significator</th>
+            <th>方向弧</th>
+            <th>方向</th>
+            <th>黄经</th>
+            <th>黄纬</th>
+            <th>赤经</th>
+            <th>赤纬</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of rows; track $index) {
+          <tr>
+            <td>
+              <span [style]="'font-family: ' + config.planetFontFamily(item.name) + ';'">
+                {{ getSignificatorDisplayText(item.name) }}
+              </span>
+            </td>
+            <td>{{ formatArc(item.arc) }}</td>
+            <td>{{ item.direction }}</td>
+            <td>
+              @let ecl = formatEclipticLong(item.pos.long);
+              <span [style]="'font-family: ' + config.zodiacFontFamily() + ';'">
+                {{ config.zodiacFontString(ecl.zodiac) }}
+              </span>
+              {{ ecl.dms }}
+            </td>
+            <td>{{ formatDegreeWithSign(item.pos.lat) }}</td>
+            <td>{{ formatDegreeWithSign(item.pos.ra) }}</td>
+            <td>{{ formatDegreeWithSign(item.pos.dec) }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ion-content>
+} @else {
+  <div class="ion-text-center ion-padding">
+    <ion-label color="medium">{{ title }}数据未初始化</ion-label>
+  </div>
+}

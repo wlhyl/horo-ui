@@ -28,6 +28,7 @@ import { ProfectionComponent } from 'src/app/process/profection/profection.compo
 import { MedievalProfectionComponent } from 'src/app/process/medieval_profection/medieval_profection.component';
 import { FirdariaComponent } from 'src/app/process/firdaria/firdaria.component';
 import { DirectionComponent } from 'src/app/process/direction/direction.component';
+import { ProgressedPositionComponent } from 'src/app/process/progressed_position/progressed_position.component';
 import { QuadrantProcessComponent } from 'src/app/process/quadrant_process/quadrant_process.component';
 import { PromittorComponent } from 'src/app/promittor/promittor.component';
 import { CompareComponent } from 'src/app/process/compare/compare.component';
@@ -55,6 +56,7 @@ import { WindowService } from './window.service';
     MedievalProfectionComponent,
     FirdariaComponent,
     DirectionComponent,
+    ProgressedPositionComponent,
     QuadrantProcessComponent,
     PromittorComponent,
     CompareComponent,

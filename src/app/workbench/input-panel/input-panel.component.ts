@@ -145,6 +145,7 @@ export class InputPanelComponent {
     { type: ChartType.Direction, label: '主向推运', group: '推运' },
     { type: ChartType.DailyDirection, label: '每日回归方向弧', group: '推运' },
     { type: ChartType.SolarArc, label: '太阳弧', group: '推运' },
+    { type: ChartType.ProgressedPosition, label: '主向推进位置', group: '推运' },
     { type: ChartType.MedievalProfection, label: '中世纪小限', group: '推运' },
     { type: ChartType.CustomMonthProfection, label: '自定义月小限', group: '推运' },
     { type: ChartType.CustomDayProfection, label: '自定义日小限', group: '推运' },

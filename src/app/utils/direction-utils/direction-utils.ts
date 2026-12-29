@@ -1,4 +1,5 @@
 import { PlanetName } from 'src/app/type/enum/planet';
+import { Zodiac } from 'src/app/type/enum/zodiac';
 import { DateRequest } from 'src/app/type/interface/request-data';
 import {
   HoroDateTime,
@@ -6,7 +7,7 @@ import {
   PromittorType,
   Significator,
 } from 'src/app/type/interface/response-data';
-import { degreeToDMS } from 'src/app/utils/horo-math/horo-math';
+import { degreeToDMS, zodiacLong } from 'src/app/utils/horo-math/horo-math';
 import { getPromittorPlanet as getPromittorPlanetUtil } from 'src/app/utils/promittor/promittor';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
 
@@ -48,6 +49,30 @@ export function formatArc(arc: number): string {
   const dms = degreeToDMS(arc);
   const sign = arc >= 0 ? '' : '-';
   return `${sign}${Math.abs(dms.d)}°${Math.abs(dms.m).toString().padStart(2, '0')}'${Math.abs(dms.s).toString().padStart(2, '0')}"`;
+}
+
+/**
+ * 带正负号的度分秒格式（赤经、赤纬、黄纬用）
+ */
+export function formatDegreeWithSign(value: number): string {
+  const dms = degreeToDMS(value);
+  const sign = value >= 0 ? '+' : '-';
+  return `${sign}${Math.abs(dms.d)}°${Math.abs(dms.m).toString().padStart(2, '0')}'${Math.abs(dms.s).toString().padStart(2, '0')}"`;
+}
+
+/**
+ * 黄道经度拆分为星座与星座内度分秒（星座字形由模板经占星字体渲染）
+ */
+export function formatEclipticLong(long: number): {
+  zodiac: Zodiac;
+  dms: string;
+} {
+  const { zodiac, long: signLong } = zodiacLong(long);
+  const dms = degreeToDMS(signLong);
+  return {
+    zodiac,
+    dms: `${dms.d}°${dms.m.toString().padStart(2, '0')}'${dms.s.toString().padStart(2, '0')}"`,
+  };
 }
 
 export function addYears(

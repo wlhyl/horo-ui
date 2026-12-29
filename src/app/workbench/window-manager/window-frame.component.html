@@ -216,6 +216,13 @@
           [embedded]="true"
         ></app-direction>
       }
+      @case (chartType.ProgressedPosition) {
+        <app-progressed-position
+          [inputHoroData]="horoData()"
+          [inputProcessData]="processData()"
+          [embedded]="true"
+        ></app-progressed-position>
+      }
       @case (chartType.SolarArcComparNative) {
         <app-compare
           [inputHoroData]="horoData()"

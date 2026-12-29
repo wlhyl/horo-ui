@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.62.0] - 2026-12-30
+
+### Added
+
+- 新增「主向推进位置」功能，适配 horo-api 1.27.0 新接口 `POST /api/process/directions/progressed_position`（Regiomontanus 黄道向运）：新建独立组件 `progressed_position`，输入出生时间、推运时间与出生地经纬度，表格显示各象征星（ASC/MC/DSC/IC、七行星、福点、两对月交点）在推运时刻的方向弧与正向、反向两组推进位置（赤经、赤纬、黄道经度、黄纬）；推运页与工作台输入面板「推运」分组均可进入。主限算法、换算方式与宫位系统在页面上均可选择（默认取推运面板与本命盘设置；当前后端仅实现黄道向运 + 1度=1年 + Regiomontanus 组合，其余选择返回未实现错误，为后端将来支持其它组合预留）
+
 ## [0.61.2] - 2026-12-27
 
 ### Fixed

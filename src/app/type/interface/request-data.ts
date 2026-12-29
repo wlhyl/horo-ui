@@ -201,6 +201,29 @@ export interface DailyDirectionRequest {
 }
 
 /**
+ * Regiomontanus 黄道向运推进位置
+ */
+export interface DirectionProgressedPositionRequest {
+  // 出生时间
+  native_date: DateRequest;
+
+  // 推运时间
+  process_date: DateRequest;
+
+  // 出生地大地经纬度
+  geo: GeoRequest;
+
+  // 主限法算法（仅支持黄道向运 ZodiacalUnderPole）
+  method: DirectionMethod;
+
+  // 弧转日期换算方式（仅支持1度=1年 DegreePerYear）
+  arc_to_date_method: ArcToDateMethod;
+
+  // 宫位系统（仅支持 Regiomontanus）
+  house: string;
+}
+
+/**
  * 七政
  */
 export interface QiZhengRequst {
