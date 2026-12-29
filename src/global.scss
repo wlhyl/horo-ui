@@ -48,12 +48,14 @@ ion-title {
 // 仅保留 class，故通过该全局类为选项 span 指定占星字体。
 // ion-select 选中后的文本渲染在组件 shadow DOM 内，全局 .astro-font 无法穿透，
 // 只能通过 ::part(text) 为整段选中文本指定字体（planet-select 见 direction / medieval_profection）。
-// 占星字形(Q/W/E 等)来自 HamburgSymbols；该字体也含普通拉丁字母，
-// 为让四轴文本(ASC/DSC/IC/MC)仍显示为文本字体，用 unicode-range 限定这些字母优先走文本字体。
+// 占星字形(Q/W/E 等)来自 HamburgSymbols；该字体也含普通拉丁字母，若整段使用该字体，
+// 四轴文本(ASC/DSC/IC/MC)会被渲染成占星字体风格。故限定该字体只覆盖占星字形字符，
+// 其余字符（四轴文本、中文占位符）走 --ion-font-family，不依赖各平台是否装有 Verdana。
 @font-face {
-  font-family: SelectTextFallback;
-  src: local('Verdana');
-  unicode-range: U+0041, U+0043, U+0044, U+0049, U+004D, U+0053; // A C D I M S
+  font-family: HamburgAstroGlyphs;
+  src: url('/assets/fonts/HamburgSymbols.ttf');
+  unicode-range: U+003C, U+0045, U+0051, U+0052, U+0054, U+0055, U+0057, U+0059, U+007B, U+007D,
+    U+0152, U+2039; // < E Q R T U W Y { } Œ ‹
 }
 
 ion-select.planet-select {
@@ -61,7 +63,7 @@ ion-select.planet-select {
   --select-text-gap: 0.15em;
 
   &::part(text) {
-    font-family: SelectTextFallback, HamburgSymbols, sans-serif;
+    font-family: HamburgAstroGlyphs, var(--ion-font-family, sans-serif);
   }
 }
 

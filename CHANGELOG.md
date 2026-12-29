@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.62.1] - 2026-12-30
+
+### Fixed
+
+- 修复移动端浏览器（如手机 Edge）中主向推运与中世纪小限的 Significator / Promittor 选中文本里 ASC/MC/DSC/IC 被渲染成占星字体的问题：原先用 `local('Verdana')` 限定四轴字母回退，移动端缺少 Verdana 时会失效并回落到 HamburgSymbols；改为用 `unicode-range` 将 HamburgSymbols 仅覆盖占星字形字符（`< E Q R T U W Y { } Œ ‹`），其余字符统一走 `var(--ion-font-family, sans-serif)`，不再依赖本机是否安装特定字体
+
 ## [0.62.0] - 2026-12-30
 
 ### Added
