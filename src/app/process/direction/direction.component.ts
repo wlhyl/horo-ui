@@ -176,7 +176,8 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
     this._selectedSignificatorCusps = value;
     this.emitTitleChange();
   }
-  arcDirectionFilter: 'all' | 'direct' | 'converse' = 'direct';
+  // directFortune：除福点外的行星仅显示正向弧，福点同时包含正向弧和反向弧
+  arcDirectionFilter: 'all' | 'direct' | 'converse' | 'directFortune' = 'direct';
   // 是否显示界的反向弧条目（弧方向为全部或反向弧时生效，默认隐藏）
   showConverseTerm = false;
   promittorTypeFilter: PromittorType[] = [];
@@ -601,7 +602,7 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
     return this.directionData.filter((item) => {
       const dateMatch = checkDateRangeUtil(item.date, this.startDate, this.endDate);
       const significatorMatch = checkSignificatorUtil(item.significator, this.selectedSignificatorPlanets, this.selectedSignificatorCusps);
-      const arcMatch = this.checkArcDirection(item.arc);
+      const arcMatch = this.checkArcDirection(item.arc, item.significator);
       // 弧方向为全部或反向弧时，可隐藏界的反向弧条目（弧 < 0）
       const termMatch =
         !this.showConverseTerm && this.arcDirectionFilter !== 'direct'
@@ -613,11 +614,17 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
     });
   }
 
-  checkArcDirection(arc: number): boolean {
+  checkArcDirection(arc: number, significator: Significator): boolean {
     if (this.arcDirectionFilter === 'all') return true;
-    if (this.arcDirectionFilter === 'direct') return arc >= 0;
     if (this.arcDirectionFilter === 'converse') return arc < 0;
-    return true;
+    if (this.arcDirectionFilter === 'directFortune') {
+      // 福点同时包含正向弧和反向弧，其余象征星仅显示正向弧
+      if (getSignificatorPlanetUtil(significator) === PlanetName.PartOfFortune) {
+        return true;
+      }
+      return arc >= 0;
+    }
+    return arc >= 0;
   }
 
   resetFilters(): void {
