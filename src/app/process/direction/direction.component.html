@@ -155,6 +155,7 @@
         <div class="filter-group">
           <label>Significator:</label>
           <ion-select class="planet-select" multiple="true" [(ngModel)]="selectedSignificatorPlanets" placeholder="全部" [disabled]="isLoading"
+            [selectedText]="significatorSelectedText"
             interface="alert" [interfaceOptions]="{ cssClass: 'planet-select-alert' }">
             @for (sig of allSignificatorPlanets; track sig) {
             <ion-select-option [value]="sig"><span [class]="getSignificatorDisplayFontClass(sig)">{{ getSignificatorDisplayText(sig) }}</span></ion-select-option>
@@ -181,6 +182,7 @@
         <div class="filter-group">
           <label>相位类型:</label>
           <ion-select multiple="true" [value]="promittorTypeFilter" placeholder="全部" [disabled]="isLoading"
+            [selectedText]="promittorTypeSelectedText"
             (ionChange)="onPromittorTypeFilterChange($event.detail.value)">
             <ion-select-option [value]="PromittorTypeFilter.All">全部</ion-select-option>
             <ion-select-option [value]="PromittorTypeFilter.Traditional">传统</ion-select-option>
@@ -197,6 +199,7 @@
         <div class="filter-group">
           <label>Promittor:</label>
           <ion-select class="planet-select" multiple="true" [(ngModel)]="selectedPromittorPlanets" placeholder="全部" [disabled]="isLoading"
+            [selectedText]="promittorSelectedText"
             interface="alert" [interfaceOptions]="{ cssClass: 'planet-select-alert' }">
             @for (sig of allSignificatorPlanets; track sig) {
             <ion-select-option [value]="sig"><span [class]="getSignificatorDisplayFontClass(sig)">{{ getSignificatorDisplayText(sig) }}</span></ion-select-option>

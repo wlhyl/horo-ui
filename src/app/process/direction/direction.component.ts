@@ -685,4 +685,36 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
   getSignificatorPlanet(sig: Significator): PlanetName | null {
     return getSignificatorPlanetUtil(sig);
   }
+
+  // 多选下拉触发器文本：最多显示 3 个，多出的用省略号提示
+  get significatorSelectedText(): string {
+    return this.truncateSelectedPlanets(this.selectedSignificatorPlanets);
+  }
+
+  get promittorSelectedText(): string {
+    return this.truncateSelectedPlanets(this.selectedPromittorPlanets);
+  }
+
+  get promittorTypeSelectedText(): string {
+    const texts = this.promittorTypeFilter.map((value) => {
+      switch (value) {
+        case PromittorTypeFilter.All:
+          return '全部';
+        case PromittorTypeFilter.Traditional:
+          return '传统';
+        case PromittorTypeFilter.Minor:
+          return '次要';
+        default:
+          return PromittorType.name(value as PromittorType);
+      }
+    });
+    if (texts.length <= 3) return texts.join(', ');
+    return texts.slice(0, 3).join(', ') + ', …';
+  }
+
+  private truncateSelectedPlanets(planets: PlanetName[]): string {
+    const texts = planets.map((p) => this.getSignificatorDisplayText(p));
+    if (texts.length <= 3) return texts.join(', ');
+    return texts.slice(0, 3).join(', ') + ', …';
+  }
 }
