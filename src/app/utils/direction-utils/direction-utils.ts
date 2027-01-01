@@ -8,7 +8,11 @@ import {
   Significator,
 } from 'src/app/type/interface/response-data';
 import { degreeToDMS, zodiacLong } from 'src/app/utils/horo-math/horo-math';
-import { getPromittorPlanet as getPromittorPlanetUtil } from 'src/app/utils/promittor/promittor';
+import {
+  getPromittorPlanet as getPromittorPlanetUtil,
+  MINOR_ASPECT_PROMITTOR_TYPES,
+  TRADITIONAL_PROMITTOR_TYPES,
+} from 'src/app/utils/promittor/promittor';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
 
 export const ALL_SIGNIFICATORS: PlanetName[] = [
@@ -160,6 +164,87 @@ export function checkSignificator(
     return selectedCusps.includes(significator.cusp);
   }
   return false;
+}
+
+/**
+ * 相位类型下拉的分组选项
+ */
+export enum PromittorTypeFilter {
+  All = 'all',
+  Traditional = 'traditional',
+  Minor = 'minor',
+}
+
+// 下拉选中项：分组选项或具体相位类型
+export type PromittorTypeFilterValue = PromittorType | PromittorTypeFilter;
+
+/**
+ * 相位类型下拉选中项归一化：
+ * - 「全部」选中时，确认后取消其它所有选中项，仅保留「全部」
+ * - 「传统」「次要」同时选中等于「全部」
+ * - 未选「全部」时，新选中「传统」/「次要」取消该组各具体相位类型的选中
+ * - 无任何选中时回到「全部」
+ */
+export function normalizePromittorTypeFilter(
+  previous: PromittorTypeFilterValue[],
+  next: PromittorTypeFilterValue[],
+): PromittorTypeFilterValue[] {
+  // 防御性编码：去重
+  let result = Array.from(new Set(next));
+  if (result.includes(PromittorTypeFilter.All)) {
+    return [PromittorTypeFilter.All];
+  }
+  if (
+    result.includes(PromittorTypeFilter.Traditional) &&
+    result.includes(PromittorTypeFilter.Minor)
+  ) {
+    return [PromittorTypeFilter.All];
+  }
+  if (
+    result.includes(PromittorTypeFilter.Traditional) &&
+    !previous.includes(PromittorTypeFilter.Traditional)
+  ) {
+    result = result.filter(
+      (v) =>
+        !TRADITIONAL_PROMITTOR_TYPES.includes(v as PromittorType),
+    );
+  }
+  if (
+    result.includes(PromittorTypeFilter.Minor) &&
+    !previous.includes(PromittorTypeFilter.Minor)
+  ) {
+    result = result.filter(
+      (v) => !MINOR_ASPECT_PROMITTOR_TYPES.includes(v as PromittorType),
+    );
+  }
+  if (result.length === 0) return [PromittorTypeFilter.All];
+  return result;
+}
+
+/**
+ * 相位类型筛选：空或含「全部」时全部显示，「传统」「次要」展开为对应具体相位类型后取并集
+ */
+export function checkPromittorTypeFilter(
+  promittor: Promittor,
+  selected: PromittorTypeFilterValue[],
+): boolean {
+  if (
+    selected.length === 0 ||
+    selected.includes(PromittorTypeFilter.All)
+  ) {
+    return true;
+  }
+  const types = new Set<PromittorType>();
+  for (const value of selected) {
+    if (value === PromittorTypeFilter.Traditional) {
+      TRADITIONAL_PROMITTOR_TYPES.forEach((t) => types.add(t));
+    } else if (value === PromittorTypeFilter.Minor) {
+      MINOR_ASPECT_PROMITTOR_TYPES.forEach((t) => types.add(t));
+    } else {
+      types.add(value as PromittorType);
+    }
+  }
+  return Array.from(types).some((type) => type in promittor);
 }
 
 export function checkPromittorType(

@@ -1,5 +1,8 @@
 import { PlanetName } from 'src/app/type/enum/planet';
-import { Promittor } from 'src/app/type/interface/response-data';
+import {
+  Promittor,
+  PromittorType,
+} from 'src/app/type/interface/response-data';
 import { degreeToDMS, zodiacLong } from 'src/app/utils/horo-math/horo-math';
 import { Horoconfig } from 'src/app/services/config/horo-config.service';
 
@@ -68,6 +71,30 @@ export function getPromittorPlanet(promittor: Promittor): PlanetName | null {
   if ('dexterBiquintile' in promittor) return promittor.dexterBiquintile;
   return null;
 }
+
+// 次要相位类型（30/36/45/72/108/135/144 度）
+export const MINOR_ASPECT_PROMITTOR_TYPES: readonly PromittorType[] = [
+  PromittorType.SinisterSemisextile,
+  PromittorType.DexterSemisextile,
+  PromittorType.SinisterNovile,
+  PromittorType.DexterNovile,
+  PromittorType.SinisterSemiSquare,
+  PromittorType.DexterSemiSquare,
+  PromittorType.SinisterQuintile,
+  PromittorType.DexterQuintile,
+  PromittorType.SinisterSesquiquintile,
+  PromittorType.DexterSesquiquintile,
+  PromittorType.SinisterSesquiquadrate,
+  PromittorType.DexterSesquiquadrate,
+  PromittorType.SinisterBiquintile,
+  PromittorType.DexterBiquintile,
+];
+
+// 传统承诺星类型：除次要相位外的全部承诺星类型
+export const TRADITIONAL_PROMITTOR_TYPES: readonly PromittorType[] =
+  PromittorType.values().filter(
+    (type) => !MINOR_ASPECT_PROMITTOR_TYPES.includes(type),
+  );
 
 export function getPromittorAspect(
   promittor: Promittor,

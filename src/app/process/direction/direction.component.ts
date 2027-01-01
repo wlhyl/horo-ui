@@ -64,6 +64,8 @@ import {
   getPromittorPlanet as getPromittorPlanetUtil,
   getTermInfo as getTermInfoUtil,
   getSignInfo as getSignInfoUtil,
+  MINOR_ASPECT_PROMITTOR_TYPES,
+  TRADITIONAL_PROMITTOR_TYPES,
 } from 'src/app/utils/promittor/promittor';
 import { PlanetName } from 'src/app/type/enum/planet';
 import { debounceTime, finalize, Subject, takeUntil, switchMap, Observable } from 'rxjs';
@@ -81,6 +83,10 @@ import {
   getSignificatorPlanet as getSignificatorPlanetUtil,
   checkSignificator as checkSignificatorUtil,
   checkPromittorType as checkPromittorTypeUtil,
+  checkPromittorTypeFilter,
+  normalizePromittorTypeFilter,
+  PromittorTypeFilter,
+  PromittorTypeFilterValue,
   checkPromittorPlanet as checkPromittorPlanetUtil,
   checkDateRange as checkDateRangeUtil,
 } from 'src/app/utils/direction-utils/direction-utils';
@@ -180,7 +186,10 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
   arcDirectionFilter: 'all' | 'direct' | 'converse' | 'directFortune' = 'direct';
   // 是否显示界的反向弧条目（弧方向为全部或反向弧时生效，默认隐藏）
   showConverseTerm = false;
-  promittorTypeFilter: PromittorType[] = [];
+  // 相位类型筛选：分组选项（全部/传统/次要）或具体相位类型
+  promittorTypeFilter: PromittorTypeFilterValue[] = [PromittorTypeFilter.All];
+  // 分组选项枚举，供模板使用
+  PromittorTypeFilter = PromittorTypeFilter;
   selectedPromittorPlanets: PlanetName[] = [];
   allSignificatorPlanets: PlanetName[] = ALL_SIGNIFICATORS;
 
@@ -235,12 +244,26 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
       value: method,
     }));
 
-  // 相位类型过滤选项
-  promittorTypeOptions: { value: PromittorType; text: string }[] =
-    PromittorType.values().map((type) => ({
+  // 传统承诺星（除次要相位外的相位类型）过滤选项
+  traditionalPromittorTypeOptions: { value: PromittorType; text: string }[] =
+    TRADITIONAL_PROMITTOR_TYPES.map((type) => ({
       value: type,
       text: PromittorType.name(type),
     }));
+
+  // 次要相位类型过滤选项
+  minorPromittorTypeOptions: { value: PromittorType; text: string }[] =
+    MINOR_ASPECT_PROMITTOR_TYPES.map((type) => ({
+      value: type,
+      text: PromittorType.name(type),
+    }));
+
+  onPromittorTypeFilterChange(value: string[]): void {
+    this.promittorTypeFilter = normalizePromittorTypeFilter(
+      this.promittorTypeFilter,
+      value as PromittorTypeFilterValue[],
+    );
+  }
 
   // 主限法算法选择
   directionMethod: DirectionMethod = this.storage.processData.direction_method;
@@ -608,7 +631,7 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
         !this.showConverseTerm && this.arcDirectionFilter !== 'direct'
           ? !(checkPromittorTypeUtil(item.promittor, [PromittorType.Term]) && item.arc < 0)
           : true;
-      const promittorMatch = checkPromittorTypeUtil(item.promittor, this.promittorTypeFilter);
+      const promittorMatch = checkPromittorTypeFilter(item.promittor, this.promittorTypeFilter);
       const promittorPlanetMatch = checkPromittorPlanetUtil(item.promittor, this.selectedPromittorPlanets);
       return dateMatch && significatorMatch && arcMatch && termMatch && promittorMatch && promittorPlanetMatch;
     });
@@ -638,7 +661,7 @@ export class DirectionComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedSignificatorCusps = [];
     this.arcDirectionFilter = 'direct';
     this.showConverseTerm = false;
-    this.promittorTypeFilter = [];
+    this.promittorTypeFilter = [PromittorTypeFilter.All];
     this.selectedPromittorPlanets = [];
     this.setGeoFromHoroData();
     this.resetFiltersSubject.next();

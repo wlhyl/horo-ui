@@ -180,8 +180,15 @@
 
         <div class="filter-group">
           <label>相位类型:</label>
-          <ion-select multiple="true" [(ngModel)]="promittorTypeFilter" placeholder="全部" [disabled]="isLoading">
-            @for (option of promittorTypeOptions; track option.value) {
+          <ion-select multiple="true" [value]="promittorTypeFilter" placeholder="全部" [disabled]="isLoading"
+            (ionChange)="onPromittorTypeFilterChange($event.detail.value)">
+            <ion-select-option [value]="PromittorTypeFilter.All">全部</ion-select-option>
+            <ion-select-option [value]="PromittorTypeFilter.Traditional">传统</ion-select-option>
+            @for (option of traditionalPromittorTypeOptions; track option.value) {
+            <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
+            }
+            <ion-select-option [value]="PromittorTypeFilter.Minor">次要</ion-select-option>
+            @for (option of minorPromittorTypeOptions; track option.value) {
             <ion-select-option [value]="option.value">{{ option.text }}</ion-select-option>
             }
           </ion-select>
