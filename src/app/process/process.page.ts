@@ -40,6 +40,7 @@ import { HoroRequest, ProcessRequest } from '../type/interface/request-data';
 import { HoroCommonModule } from '../horo-common/horo-common.module';
 import { TermSystemSelectComponent } from '../horo-common/term-system-select/term-system-select.component';
 import { NodeDisplaySelectComponent } from '../horo-common/node-display-select/node-display-select.component';
+import { HistoricalTimePlaceSelectorComponent, HistoricalTimePlace } from '../horo-common/historical-time-place-selector/historical-time-place-selector.component';
 import { isInChineseDST } from '../utils/dst/dst';
 
 @Component({
@@ -48,7 +49,7 @@ import { isInChineseDST } from '../utils/dst/dst';
   styleUrls: ['./process.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonInput, IonLabel, IonModal, IonNote, IonPicker, IonPickerColumn, IonPickerColumnOption, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, TermSystemSelectComponent, NodeDisplaySelectComponent],
+  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonInput, IonLabel, IonModal, IonNote, IonPicker, IonPickerColumn, IonPickerColumnOption, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, TermSystemSelectComponent, NodeDisplaySelectComponent, HistoricalTimePlaceSelectorComponent],
 })
 export class ProcessPage implements OnInit {
   readonly houses: Array<string> = this.config.houses;
@@ -197,5 +198,12 @@ export class ProcessPage implements OnInit {
 
   onArchiveSelected(horoData: HoroRequest): void {
     this.horaData = horoData;
+  }
+
+  // 使用古代星盘记录的时间、地点回填出生数据（名称、性别、宫位系统保持不变）
+  onHistoricalTimePlaceSelected(timePlace: HistoricalTimePlace): void {
+    this.horaData.date = timePlace.date;
+    this.horaData.geo_name = timePlace.geo_name;
+    this.horaData.geo = timePlace.geo;
   }
 }

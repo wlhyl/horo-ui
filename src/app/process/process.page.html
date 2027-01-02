@@ -21,6 +21,8 @@
       <ion-col size="7">
         <app-archive-selector [defaultHouse]="horaData.house"
           (horoRequestSelected)="onArchiveSelected($event)"></app-archive-selector>
+        <app-historical-time-place-selector
+          (timePlaceSelected)="onHistoricalTimePlaceSelected($event)"></app-historical-time-place-selector>
       </ion-col>
     </ion-row>
     <ion-row>

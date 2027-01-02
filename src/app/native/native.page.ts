@@ -27,6 +27,7 @@ import { HoroCommonModule } from '../horo-common/horo-common.module';
 import { TermSystemSelectComponent } from '../horo-common/term-system-select/term-system-select.component';
 import { NodeDisplaySelectComponent } from '../horo-common/node-display-select/node-display-select.component';
 import { HoroStorageService } from '../services/horostorage/horostorage.service';
+import { HistoricalTimePlaceSelectorComponent, HistoricalTimePlace } from '../horo-common/historical-time-place-selector/historical-time-place-selector.component';
 import { Horoconfig } from '../services/config/horo-config.service';
 import { Title } from '@angular/platform-browser';
 import { Path, Mode } from './enum';
@@ -42,7 +43,7 @@ import { bookOutline } from 'ionicons/icons';
   styleUrls: ['./native.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInput, IonLabel, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, RouterLink, TermSystemSelectComponent, NodeDisplaySelectComponent],
+  imports: [IonBackButton, IonButton, IonButtons, IonCheckbox, IonCol, IonContent, IonGrid, IonHeader, IonIcon, IonInput, IonLabel, IonRadio, IonRadioGroup, IonRow, IonSelect, IonSelectOption, IonTitle, IonToolbar, FormsModule, HoroCommonModule, RouterLink, TermSystemSelectComponent, NodeDisplaySelectComponent, HistoricalTimePlaceSelectorComponent],
 })
 export class NativePage implements OnInit, ViewWillEnter {
   readonly houses: ReadonlyArray<string> = this.config.houses;
@@ -152,5 +153,12 @@ export class NativePage implements OnInit, ViewWillEnter {
 
   onArchiveSelected(horoData: HoroRequest): void {
     this.horoData = horoData;
+  }
+
+  // 使用古代星盘记录的时间、地点回填表单（名称、性别、宫位系统保持不变）
+  onHistoricalTimePlaceSelected(timePlace: HistoricalTimePlace): void {
+    this.horoData.date = timePlace.date;
+    this.horoData.geo_name = timePlace.geo_name;
+    this.horoData.geo = timePlace.geo;
   }
 }
